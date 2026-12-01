@@ -30,7 +30,7 @@
  });
  applyLang();
  // Route all primary quote buttons to the structured project brief.
- $("a[data-i18n=\"quote\"]").forEach(link => { link.href = "start-project.html"; });
+ $$('a[data-i18n="quote"]').forEach(link => { link.href = "start-project.html"; });
 
  // Add the industries, process and FAQ links to the main site navigation without changing demo-site menus.
  if (!location.pathname.includes("/projects/")) {
