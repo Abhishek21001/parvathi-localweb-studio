@@ -73,3 +73,14 @@ Quote sharing opens WhatsApp addressed to the selected customer's phone number w
 The public Contact, Start a Project, portfolio demo and painting demo forms keep the WhatsApp draft flow and also submit a background lead record to the `submit-public-enquiry` Supabase Edge Function. The function saves records under the studio owner account; it does not grant anonymous users direct write or read access to the CRM tables.
 
 The intake function checks the allowed Cloudflare Pages origin, validates form fields, uses a honeypot, applies a database-backed limit of five submissions per connection per 15-minute window, and stores only a hashed connection identifier in a private rate-limit table; entries older than two days are pruned when a later enquiry is submitted. Public forms show a privacy disclosure and link to `privacy.html`. The Edge Function is deployed with JWT verification disabled because the form is public; its handler enforces the origin, validation and rate-limit checks and uses a server-side Supabase secret key. Do not copy that secret into the website or GitHub.
+
+## Search metadata and local SEO basics
+Public agency pages now have unique page titles, concise descriptions, canonical URLs, Open Graph/Twitter summary metadata, and the homepage has ProfessionalService structured data for Bengaluru, with the actual studio phone and email. The XML sitemap lists only public agency pages; portfolio concepts remain noindex and are not listed, and the private Studio Desk is not listed.
+
+After the latest Cloudflare Pages deployment succeeds:
+1. Open Google Search Console and add the site as a URL-prefix property: `https://parvathi-localweb-studio.pages.dev/`.
+2. Complete the HTML-tag or HTML-file ownership verification method shown by Search Console.
+3. Submit `https://parvathi-localweb-studio.pages.dev/sitemap.xml`.
+4. Use URL Inspection to request indexing for the homepage, services, industries, portfolio, pricing and contact pages.
+
+Search inclusion and ranking are not guaranteed. Keep the content accurate, add genuine project examples with permission, and maintain consistent contact information.
