@@ -223,13 +223,25 @@
   document.head.appendChild(icon);
  }
 
- $$(".menu-btn").forEach(button => button.addEventListener("click", () => {
+ $(".menu-btn").forEach(button => button.addEventListener("click", () => {
   const nav = button.parentElement.querySelector(".nav-links");
   if (!nav) return;
   const open = nav.classList.toggle("show");
   button.setAttribute("aria-expanded", String(open));
  }));
- $$(".nav-links a").forEach(link => link.addEventListener("click", () => link.closest(".nav-links")?.classList.remove("show")));
+ $(".nav-links a").forEach(link => link.addEventListener("click", () => link.closest(".nav-links")?.classList.remove("show")));
+ // Portfolio demo pages use their own navigation class and menu control.
+ $(".demo-menu").forEach(button => button.addEventListener("click", () => {
+  const nav = button.parentElement.querySelector(".demo-links");
+  if (!nav) return;
+  const open = nav.classList.toggle("show");
+  button.setAttribute("aria-expanded", String(open));
+ }));
+ $(".demo-links a").forEach(link => link.addEventListener("click", () => {
+  link.closest(".demo-links")?.classList.remove("show");
+  const button = link.closest(".demo-header-inner")?.querySelector(".demo-menu");
+  if (button) button.setAttribute("aria-expanded","false");
+ }));
 
  const currentPage = location.pathname.split("/").pop() || "index.html";
  $$(".nav-links a").forEach(link => {
@@ -291,6 +303,19 @@
   const message = [
    "Website enquiry — " + (cfg.businessName || "Parvathi LocalWeb Studio"),
    ...["name","phone","email","business","service","message"].map(key => key + ": " + (data.get(key) || "Not provided"))
+  ].join("\n");
+  openWhatsApp(message);
+ });
+ const demoProjectForm = $("#demo-project-form");
+ if (demoProjectForm) demoProjectForm.addEventListener("submit", event => {
+  event.preventDefault();
+  if (!demoProjectForm.reportValidity()) return;
+  const data = new FormData(demoProjectForm);
+  const demoName = demoProjectForm.dataset.demoName || "Portfolio website concept";
+  const details = [...data.entries()].map(([key,value]) => key + ": " + (value || "Not provided"));
+  const message = [
+   "I'm viewing the " + demoName + " and would like to discuss a similar website for my business.",
+   ...details
   ].join("\n");
   openWhatsApp(message);
  });
