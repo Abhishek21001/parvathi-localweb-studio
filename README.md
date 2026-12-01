@@ -47,3 +47,6 @@ Changes committed to the connected GitHub branch trigger a new Cloudflare Pages 
 
 ## Recent update — language selector
 The shared front-end script uses collection selectors for all list operations and keeps original text nodes so switching English, Kannada and Hindi is reversible. The translation pass also preserves whitespace around text nodes. After changing language, check the navigation, homepage copy, forms, FAQ, pricing and the footer.
+
+## Chat assistant conversion flow
+The on-page FAQ assistant provides English, Kannada and Hindi answers, typo-tolerant topic matching, quick-question shortcuts and clear links to packages, FAQs and the Start a Project page. If the configured WhatsApp number is present, it also offers a click-to-chat handoff with a draft enquiry. Known questions are answered locally; an optional server-side AI endpoint can handle unrecognized questions when configured. No private API key is stored in the static site.
