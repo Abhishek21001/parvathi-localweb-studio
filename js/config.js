@@ -9,8 +9,8 @@ window.PARVATHI_CONFIG = {
   // Leave blank for the built-in FAQ assistant. Configure only after
   // deploying a secure server-side AI proxy.
   aiEndpoint: "",
-  // Studio Desk cloud connection. Add only your Supabase Project URL and publishable key.
-  // Never put a service-role or secret key in this public configuration file.
-  supabaseUrl: "",
-  supabasePublishableKey: ""
+  // Safe browser-facing Supabase values. Protected by Auth + row-level security.
+  // Never place a database password, service-role key, or secret key here.
+  supabaseUrl: "https://voxfqguwzeyiwnbgyxyd.supabase.co",
+  supabasePublishableKey: "sb_publishable_TMm61wKoP6CKqiJ6eaZwtg_VPXKK6d8"
 };
