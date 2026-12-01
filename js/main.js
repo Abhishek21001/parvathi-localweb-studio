@@ -91,6 +91,12 @@
   "Includes: Interior and exterior service pages, sample gallery and site-visit form.":"शामिल: इंटीरियर और एक्सटीरियर सेवा पेज, नमूना गैलरी और साइट-विज़िट फ़ॉर्म।",
   "Customer action: Share project details and request a site visit.":"ग्राहक का कदम: प्रोजेक्ट विवरण साझा करें और साइट विज़िट माँगें।"
  });
+ Object.assign(pageCopy.kn, {
+  "Explore five sample business website concepts. Each demo uses fictional branding and content.":"ಐದು ಮಾದರಿ ವ್ಯಾಪಾರ ವೆಬ್‌ಸೈಟ್ ಪರಿಕಲ್ಪನೆಗಳನ್ನು ನೋಡಿ. ಪ್ರತಿಯೊಂದು ಡೆಮೊದಲ್ಲೂ ಕಲ್ಪಿತ ಬ್ರ್ಯಾಂಡ್ ಮತ್ತು ವಿಷಯ ಬಳಸಲಾಗಿದೆ."
+ });
+ Object.assign(pageCopy.hi, {
+  "Explore five sample business website concepts. Each demo uses fictional branding and content.":"पाँच नमूना व्यवसाय वेबसाइट कॉन्सेप्ट देखें। हर डेमो में काल्पनिक ब्रांड और सामग्री है।"
+ });
  const originalText = new WeakMap();
  const originalAttributes = new WeakMap();
  const translatedTitles = {
