@@ -2,9 +2,9 @@
  "use strict";
  const cfg=window.PARVATHI_CONFIG||{};
  const copy={
-  en:{saving:"Saving your enquiry securely…",saved:"Thank you — your enquiry has been saved. Please send the WhatsApp draft too so our team can reply.",failed:"Your WhatsApp draft is ready, but automatic CRM saving failed. Please send the WhatsApp message or contact us directly.",unavailable:"The online enquiry form is temporarily unavailable. Please send the WhatsApp message instead."},
-  kn:{saving:"ನಿಮ್ಮ ವಿಚಾರಣೆಯನ್ನು ಸುರಕ್ಷಿತವಾಗಿ ಉಳಿಸಲಾಗುತ್ತಿದೆ…",saved:"ಧನ್ಯವಾದಗಳು — ನಿಮ್ಮ ವಿಚಾರಣೆ ಉಳಿಸಲಾಗಿದೆ. ನಮ್ಮ ತಂಡ ಉತ್ತರಿಸಲು WhatsApp ಕರಡು ಸಂದೇಶವನ್ನೂ ಕಳುಹಿಸಿ.",failed:"WhatsApp ಕರಡು ಸಿದ್ಧವಾಗಿದೆ, ಆದರೆ CRMನಲ್ಲಿ ಉಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು WhatsApp ಸಂದೇಶ ಕಳುಹಿಸಿ ಅಥವಾ ನೇರವಾಗಿ ಸಂಪರ್ಕಿಸಿ.",unavailable:"ಆನ್‌ಲೈನ್ ವಿಚಾರಣೆ ಫಾರ್ಮ್ ತಾತ್ಕಾಲಿಕವಾಗಿ ಲಭ್ಯವಿಲ್ಲ. ದಯವಿಟ್ಟು WhatsApp ಸಂದೇಶ ಕಳುಹಿಸಿ."},
-  hi:{saving:"आपकी पूछताछ सुरक्षित रूप से सेव हो रही है…",saved:"धन्यवाद — आपकी पूछताछ सेव हो गई है। हमारी टीम के जवाब के लिए WhatsApp ड्राफ़्ट भी भेजें।",failed:"WhatsApp ड्राफ़्ट तैयार है, लेकिन CRM में सेव नहीं हो पाया। कृपया WhatsApp संदेश भेजें या सीधे संपर्क करें।",unavailable:"ऑनलाइन पूछताछ फ़ॉर्म अभी उपलब्ध नहीं है। कृपया WhatsApp संदेश भेजें।"}
+  en:{saving:"Saving your enquiry securely…",saved:"Thank you — your enquiry has been saved. Please send the WhatsApp draft too so our team can reply.",failed:"Your WhatsApp draft is ready, but automatic CRM saving failed. Please send the WhatsApp message or contact us directly.",unavailable:"The online enquiry form is temporarily unavailable. Please send the WhatsApp message instead.",disclosure:"Submitting this form saves your enquiry to our customer workspace. WhatsApp opens separately and is not sent until you press Send.",privacy:"Read our Privacy notice."},
+  kn:{saving:"ನಿಮ್ಮ ವಿಚಾರಣೆಯನ್ನು ಸುರಕ್ಷಿತವಾಗಿ ಉಳಿಸಲಾಗುತ್ತಿದೆ…",saved:"ಧನ್ಯವಾದಗಳು — ನಿಮ್ಮ ವಿಚಾರಣೆ ಉಳಿಸಲಾಗಿದೆ. ನಮ್ಮ ತಂಡ ಉತ್ತರಿಸಲು WhatsApp ಕರಡು ಸಂದೇಶವನ್ನೂ ಕಳುಹಿಸಿ.",failed:"WhatsApp ಕರಡು ಸಿದ್ಧವಾಗಿದೆ, ಆದರೆ CRMನಲ್ಲಿ ಉಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು WhatsApp ಸಂದೇಶ ಕಳುಹಿಸಿ ಅಥವಾ ನೇರವಾಗಿ ಸಂಪರ್ಕಿಸಿ.",unavailable:"ಆನ್‌ಲೈನ್ ವಿಚಾರಣೆ ಫಾರ್ಮ್ ತಾತ್ಕಾಲಿಕವಾಗಿ ಲಭ್ಯವಿಲ್ಲ. ದಯವಿಟ್ಟು WhatsApp ಸಂದೇಶ ಕಳುಹಿಸಿ.",disclosure:"ಈ ಫಾರ್ಮ್ ಸಲ್ಲಿಸಿದಾಗ ನಿಮ್ಮ ವಿಚಾರಣೆ ನಮ್ಮ ಗ್ರಾಹಕ ವ್ಯವಸ್ಥೆಯಲ್ಲಿ ಉಳಿಯುತ್ತದೆ. WhatsApp ಪ್ರತ್ಯೇಕವಾಗಿ ತೆರೆಯುತ್ತದೆ; Send ಒತ್ತುವವರೆಗೆ ಸಂದೇಶ ಕಳುಹಿಸಲಾಗುವುದಿಲ್ಲ.",privacy:"ನಮ್ಮ ಗೌಪ್ಯತಾ ಸೂಚನೆ ಓದಿ."},
+  hi:{saving:"आपकी पूछताछ सुरक्षित रूप से सेव हो रही है…",saved:"धन्यवाद — आपकी पूछताछ सेव हो गई है। हमारी टीम के जवाब के लिए WhatsApp ड्राफ़्ट भी भेजें।",failed:"WhatsApp ड्राफ़्ट तैयार है, लेकिन CRM में सेव नहीं हो पाया। कृपया WhatsApp संदेश भेजें या सीधे संपर्क करें।",unavailable:"ऑनलाइन पूछताछ फ़ॉर्म अभी उपलब्ध नहीं है। कृपया WhatsApp संदेश भेजें।",disclosure:"यह फ़ॉर्म जमा करने पर आपकी पूछताछ हमारे ग्राहक कार्यक्षेत्र में सेव होगी। WhatsApp अलग से खुलेगा; Send दबाने तक संदेश नहीं भेजा जाएगा।",privacy:"हमारी गोपनीयता सूचना पढ़ें।"}
  };
  const language=()=>window.PLW?.language?.()||"en";
  const text=(value)=>String(value??"").trim();
@@ -28,6 +28,14 @@
   label.appendChild(input);
   trap.appendChild(label);
   form.appendChild(trap);
+  const disclosure=document.createElement("p");
+  disclosure.className="plw-enquiry-disclosure";
+  disclosure.textContent=labels().disclosure+" ";
+  const privacyLink=document.createElement("a");
+  privacyLink.href="/privacy.html";
+  privacyLink.textContent=labels().privacy;
+  disclosure.appendChild(privacyLink);
+  form.appendChild(disclosure);
   const status=document.createElement("p");
   status.className="plw-enquiry-status";
   status.setAttribute("role","status");
