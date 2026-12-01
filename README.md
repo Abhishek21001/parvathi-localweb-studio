@@ -44,3 +44,6 @@ Changes committed to the connected GitHub branch trigger a new Cloudflare Pages 
 - Review the privacy notice against the real business practices.
 - Replace demo imagery with approved genuine project photos when available.
 - Confirm the domain, hosting and ongoing support scope with each customer.
+
+## Recent update — language selector
+The shared front-end script uses collection selectors for all list operations and keeps original text nodes so switching English, Kannada and Hindi is reversible. The translation pass also preserves whitespace around text nodes. After changing language, check the navigation, homepage copy, forms, FAQ, pricing and the footer.
