@@ -32,7 +32,7 @@
 .nav-links a,.nav-actions .btn{white-space:nowrap}
 .nav-links{flex-shrink:1}
 .nav-actions{flex-shrink:0}
-@media(max-width:1400px){
+@media(max-width:1180px){
  .nav{gap:14px}
  .nav-links{
   display:none;
@@ -61,4 +61,13 @@
  .nav-links{top:70px}
  .nav-actions{gap:7px}
  .lang-select{max-width:82px}
+}
+
+/* Desktop navigation: keep the full menu visible on normal laptop screens. */
+@media(min-width:1181px){
+ .nav{gap:12px}
+ .nav-links{display:flex;gap:clamp(9px,1vw,14px);font-size:.83rem;white-space:nowrap}
+ .menu-btn{display:none}
+ .nav-actions{gap:8px}
+ .nav-actions .btn{display:inline-flex;padding:10px 14px;font-size:.82rem}
 }
