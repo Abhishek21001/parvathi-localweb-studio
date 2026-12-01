@@ -3,14 +3,15 @@
 Responsive, mobile-first website for a Bengaluru-focused local-business web design studio.
 
 ## Main website pages
-- Home, Services, Portfolio, About, Pricing
-- How it works, FAQ, Contact and Privacy
+- Home, Services, Industries, Portfolio, About, Pricing
+- How it works, FAQ, Start a Project, Contact and Privacy
 
 ## Project enquiries
 The Start a Project page prepares a structured WhatsApp enquiry in the visitor's browser. The message is not sent until the visitor confirms it in WhatsApp.
 
 ## Portfolio concepts
 - Restaurant, salon, fitness and interior design concepts
+- Portfolio cards include concept goals, included features and intended customer actions; these are illustrative scenarios, not measured client results
 - Multi-page Parvathi Painting Contractor demo
 
 All portfolio concepts are clearly labelled as sample/demo work. Painting gallery images are illustrative stock photos and must be replaced with real, permission-cleared project photos before being presented as completed work.
@@ -21,8 +22,11 @@ All portfolio concepts are clearly labelled as sample/demo work. Painting galler
 
 The public contact details are centralized in `js/config.js`. Update that file if they ever change. The WhatsApp click-to-chat links and contact display use this shared configuration.
 
+## Languages
+The primary agency pages include English, Kannada and Hindi content translations. The language selector preserves the selected language as the visitor moves between the main pages.
+
 ## Chat assistant
-The built-in FAQ assistant works locally and does not require an API key. Optional AI replies need a separately hosted secure server proxy. Keep provider API keys in server-side environment variables; never place private keys in browser JavaScript.
+The built-in FAQ assistant works locally in English, Kannada and Hindi, includes quick prompts and recognizes common misspellings in topic questions. It does not require an API key. Optional AI replies need a separately hosted secure server proxy. Keep provider API keys in server-side environment variables; never place private keys in browser JavaScript.
 
 The `ai-server/.env.example` file is a template only. Configure and deploy the proxy separately before setting `aiEndpoint` in `js/config.js`.
 
