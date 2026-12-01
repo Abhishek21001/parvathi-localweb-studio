@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="google" content="notranslate"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Studio Desk | Parvathi LocalWeb Studio</title>
-<meta name="description" content="Private browser-based lead, quote and project tracker for Parvathi LocalWeb Studio.">
+<meta name="description" content="Authenticated multi-device lead, quote and project tracker for Parvathi LocalWeb Studio.">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="theme-color" content="#101c2c">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
@@ -12,17 +12,48 @@
 <body class="desk-body">
 <header class="desk-topbar">
  <a class="brand" href="index.html"><span class="brand-mark">P</span><span>PARVATHI<small>STUDIO DESK</small></span></a>
- <div class="desk-top-actions"><span class="desk-local-pill"><i></i> Browser-only workspace</span><a class="btn outline small" href="index.html">View public website ↗</a></div>
+ <div class="desk-top-actions"><span class="desk-user-email" id="desk-user-email" hidden></span><button class="btn outline small" type="button" id="desk-signout" hidden>Sign out</button><a class="btn outline small" href="index.html">View public website ↗</a></div>
 </header>
-<main class="desk-wrap">
+<main class="desk-auth-wrap" id="desk-auth">
+ <section class="desk-auth-card" id="desk-setup-panel" hidden>
+  <span class="desk-kicker">One-time connection</span>
+  <h1>Connect your Studio Desk<span>.</span></h1>
+  <p>Your CRM is ready for cloud storage. First create a Supabase project and connect its public project URL and publishable key.</p>
+  <div class="desk-setup-steps">
+   <article><b>1</b><div><strong>Create a Supabase project</strong><p>Use the free plan to start. Choose a strong database password and keep it private.</p><a href="https://supabase.com/dashboard" target="_blank" rel="noopener">Open Supabase dashboard ↗</a></div></article>
+   <article><b>2</b><div><strong>Create the CRM tables</strong><p>In Supabase, open SQL Editor, then run the SQL file included in this repository.</p><a href="https://github.com/Abhishek21001/parvathi-localweb-studio/blob/main/supabase/schema.sql" target="_blank" rel="noopener">Open Studio Desk database SQL ↗</a></div></article>
+   <article><b>3</b><div><strong>Add your owner login</strong><p>In Authentication → Users, create your user with your email and a strong password. This page has no public sign-up form.</p></div></article>
+   <article><b>4</b><div><strong>Connect your public project settings</strong><p>Copy the Project URL and the publishable key from Project Settings → API Keys, then add them to <code>js/config.js</code>.</p><a href="https://supabase.com/dashboard/project/_/settings/api-keys" target="_blank" rel="noopener">Supabase API keys guide ↗</a></div></article>
+  </div>
+  <div class="desk-security-note"><strong>Security rule:</strong> the publishable key is designed for browser use with RLS. Never paste a service-role or secret key into this website, GitHub or a public file.</div>
+  <p class="desk-auth-foot">Once the URL and publishable key are configured and deployed, this setup panel will be replaced by the secure sign-in screen.</p>
+ </section>
+ <section class="desk-auth-card desk-login-card" id="desk-login-panel" hidden>
+  <span class="desk-kicker">Private studio access</span>
+  <h1>Welcome back<span>.</span></h1>
+  <p>Sign in to access your enquiries, quotations and projects across your devices.</p>
+  <form id="desk-login-form" class="desk-login-form">
+   <label>Email address<input id="desk-login-email" type="email" autocomplete="username" required placeholder="you@example.com"></label>
+   <label>Password<input id="desk-login-password" type="password" autocomplete="current-password" required placeholder="Your password"></label>
+   <button class="btn gold" type="submit" id="desk-login-button">Sign in securely</button>
+   <span class="desk-auth-message" id="desk-auth-message" role="status" aria-live="polite"></span>
+  </form>
+  <p class="desk-auth-foot">No public registration is available. Create or manage the owner account inside Supabase Authentication → Users.</p>
+ </section>
+ <section class="desk-auth-card" id="desk-loading-panel">
+  <span class="desk-kicker">Studio Desk</span><h1>Connecting<span>.</span></h1><p id="desk-loading-message">Checking the secure workspace connection…</p>
+ </section>
+</main>
+<main class="desk-wrap" id="studio-desk-app" hidden>
  <section class="desk-welcome">
   <div><span class="eyebrow">Your business workspace</span><h1>Studio Desk<span>.</span></h1><p>Track enquiries, prepare quotes and keep each project moving.</p></div>
   <div class="desk-today"><span>Today</span><strong id="today-label">—</strong></div>
  </section>
  <aside class="desk-warning" role="note">
-  <strong><span aria-hidden="true">ⓘ</span> Important privacy note</strong>
-  <p>This first version saves records only in this browser on this device. It has no login, cloud sync or server backup. Anyone using this same browser profile may be able to open it. Do not store passwords, payment details or highly sensitive customer information here. Export backups and keep them somewhere safe.</p>
+  <strong><span aria-hidden="true">ⓘ</span> Studio data is account-protected</strong>
+  <p>Records are stored in your Supabase database and protected by row-level security. Only the signed-in account can access its rows. Export periodic backups, use a strong unique password and do not share your login.</p>
  </aside>
+ <aside class="desk-migration-banner" id="local-migration-banner" hidden><div><strong>Old browser records found</strong><p>Your previous Studio Desk may have enquiries saved on this device. Import them into your cloud account before switching devices.</p></div><button class="btn gold small" type="button" id="migrate-local-data">Import old browser records</button></aside>
  <nav class="desk-tabs" aria-label="Studio Desk sections">
   <button class="desk-tab active" type="button" data-tab="dashboard">Overview</button>
   <button class="desk-tab" type="button" data-tab="leads">Enquiries <span id="lead-tab-count">0</span></button>
@@ -48,8 +79,8 @@
    </section>
   </div>
   <section class="desk-card backup-card">
-   <div><span class="desk-kicker">Your data</span><h2>Backup and restore</h2><p>Export your leads and quotes as a JSON backup. You can import that file later in this same browser-based tool.</p></div>
-   <div class="backup-actions"><button class="btn dark" type="button" id="export-backup">Export backup</button><label class="btn outline file-button" for="import-backup">Import backup<input id="import-backup" type="file" accept="application/json,.json" hidden></label><button class="text-button danger-text" type="button" id="clear-data">Clear all local data</button></div>
+   <div><span class="desk-kicker">Your data</span><h2>Backup and restore</h2><p>Export a JSON backup of your cloud records. Store it somewhere private; it contains customer information.</p></div>
+   <div class="backup-actions"><button class="btn dark" type="button" id="export-backup">Export backup</button><label class="btn outline file-button" for="import-backup">Import JSON backup<input id="import-backup" type="file" accept="application/json,.json" hidden></label><button class="text-button danger-text" type="button" id="clear-data">Delete all cloud records</button></div>
   </section>
  </section>
 
@@ -115,9 +146,9 @@
   <div class="desk-section-title"><div><span class="desk-kicker">Delivery tracker</span><h2>Projects</h2><p>Enquiries marked Won, In progress or Completed appear here. Change status in the Enquiries tab.</p></div><button class="btn outline" type="button" data-open-tab="leads">Manage enquiries</button></div>
   <div class="desk-card"><div class="desk-card-head"><div><span class="desk-kicker">Work in motion</span><h3>Project board</h3></div><span class="count-label" id="project-list-count">0 projects</span></div><div id="projects-list" class="project-board"><p class="desk-empty">No projects yet. Mark an enquiry as Won or In progress to track it here.</p></div></div>
  </section>
- <p class="desk-storage-note">Studio Desk v1 · Data stays in this browser's local storage. For multi-device use, team access or secure authentication, connect a proper database and backend before using it with real customer data.</p>
+ <p class="desk-storage-note">Studio Desk Cloud · Records sync through Supabase for this authenticated account. Keep your login private and export backups regularly.</p>
 </main>
 <section id="quote-print-sheet" aria-hidden="true"></section>
 <div class="desk-toast" id="desk-toast" role="status" aria-live="polite"></div>
-<script src="js/config.js"></script><script src="js/studio-desk.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="js/config.js"></script><script src="js/studio-desk-cloud.js"></script>
 </body></html>
