@@ -162,7 +162,7 @@
     node.nodeValue = base;
    }
   }
-  $("[placeholder], [aria-label], [title]").forEach(el => {
+  $$("[placeholder], [aria-label], [title]").forEach(el => {
    ["placeholder","aria-label","title"].forEach(attr => {
     if (!el.hasAttribute(attr)) return;
     let saved = originalAttributes.get(el);
@@ -183,7 +183,7 @@
  function elHasTranslatedTitle() { return Boolean(document.documentElement.dataset.originalTitle); }
  function applyLang() {
   const dict = words[lang] || words.en;
-  $("[data-i18n]").forEach(el => { const key = el.dataset.i18n; if (dict[key]) el.textContent = dict[key]; });
+  $$("[data-i18n]").forEach(el => { const key = el.dataset.i18n; if (dict[key]) el.textContent = dict[key]; });
   const select = $("#language");
   if (select) select.value = lang;
   document.documentElement.lang = lang;
