@@ -4,9 +4,9 @@
  const $ = (selector, root = document) => root.querySelector(selector);
  const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
  const words = {
-  en:{home:"Home",services:"Services",portfolio:"Portfolio",about:"About",pricing:"Pricing",process:"How it works",faq:"FAQ",contact:"Contact",quote:"Get a quote"},
-  kn:{home:"ಮುಖಪುಟ",services:"ಸೇವೆಗಳು",portfolio:"ಪೋರ್ಟ್‌ಫೋಲಿಯೊ",about:"ನಮ್ಮ ಬಗ್ಗೆ",pricing:"ಬೆಲೆ",process:"ವಿಧಾನ",faq:"ಪ್ರಶ್ನೋತ್ತರ",contact:"ಸಂಪರ್ಕಿಸಿ",quote:"ಬೆಲೆ ಕೇಳಿ"},
-  hi:{home:"होम",services:"सेवाएँ",portfolio:"पोर्टफोलियो",about:"हमारे बारे में",pricing:"कीमत",process:"काम करने का तरीका",faq:"सामान्य प्रश्न",contact:"संपर्क",quote:"कोटेशन लें"}
+  en:{home:"Home",services:"Services",industries:"Industries",portfolio:"Portfolio",about:"About",pricing:"Pricing",process:"How it works",faq:"FAQ",contact:"Contact",quote:"Get a quote"},
+  kn:{home:"ಮುಖಪುಟ",services:"ಸೇವೆಗಳು",industries:"ವ್ಯಾಪಾರ ಕ್ಷೇತ್ರಗಳು",portfolio:"ಪೋರ್ಟ್‌ಫೋಲಿಯೊ",about:"ನಮ್ಮ ಬಗ್ಗೆ",pricing:"ಬೆಲೆ",process:"ವಿಧಾನ",faq:"ಪ್ರಶ್ನೋತ್ತರ",contact:"ಸಂಪರ್ಕಿಸಿ",quote:"ಬೆಲೆ ಕೇಳಿ"},
+  hi:{home:"होम",services:"सेवाएँ",industries:"व्यवसाय",portfolio:"पोर्टफोलियो",about:"हमारे बारे में",pricing:"कीमत",process:"काम करने का तरीका",faq:"सामान्य प्रश्न",contact:"संपर्क",quote:"कोटेशन लें"}
  };;
  let lang = localStorage.getItem("plw-lang") || "en";
  const phoneDigits = String(cfg.whatsappNumber || "").replace(/\D/g, "");
@@ -29,12 +29,14 @@
   applyLang();
  });
  applyLang();
+ // Route all primary quote buttons to the structured project brief.
+ $("a[data-i18n=\"quote\"]").forEach(link => { link.href = "start-project.html"; });
 
- // Add the process and FAQ links to the main site navigation without changing demo-site menus.
+ // Add the industries, process and FAQ links to the main site navigation without changing demo-site menus.
  if (!location.pathname.includes("/projects/")) {
   $$(".nav-links").forEach(nav => {
    const contactLink = $('a[href="contact.html"]', nav);
-   [{href:"how-it-works.html",key:"process"},{href:"faq.html",key:"faq"}].forEach(item => {
+   [{href:"industries.html",key:"industries"},{href:"how-it-works.html",key:"process"},{href:"faq.html",key:"faq"}].forEach(item => {
     if (!$('a[href="' + item.href + '"]', nav)) {
      const link = document.createElement("a");
      link.href = item.href;
@@ -123,6 +125,22 @@
    "Website enquiry — " + (cfg.businessName || "Parvathi LocalWeb Studio"),
    ...["name","phone","email","business","service","message"].map(key => key + ": " + (data.get(key) || "Not provided"))
   ].join("\n");
+  openWhatsApp(message);
+ });
+ const projectForm = $("#project-form");
+ if (projectForm) projectForm.addEventListener("submit", event => {
+  event.preventDefault();
+  if (!projectForm.reportValidity()) return;
+  const data = new FormData(projectForm);
+  const labels = [
+   ["name","Name"],["phone","Phone / WhatsApp"],["email","Email"],["business","Business name"],
+   ["business type","Business type"],["package","Website package"],["pages","Approximate page count"],
+   ["budget","Budget range"],["goal","Main website goal"],["details","Project details"]
+  ];
+  const message = [
+   "New website project enquiry — " + (cfg.businessName || "Parvathi LocalWeb Studio"),
+   ...labels.map(([key,label]) => label + ": " + (data.get(key) || "Not provided"))
+  ].join("\\n");
   openWhatsApp(message);
  });
  const paintingForm = $("#paint-form");
