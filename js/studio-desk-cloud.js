@@ -485,8 +485,11 @@
    await loadData();
    return;
   }
+  // Never display a previous account's in-memory records while another account loads.
+  leads=[];quotes=[];quoteLeadSnapshot=null;
   activeUserId=currentUser.id;
   showApp();
+  renderAll();
   $("#today-label").textContent=new Intl.DateTimeFormat("en-IN",{dateStyle:"full"}).format(new Date());
   try{
    await loadData();
@@ -507,15 +510,28 @@
    return;
   }
   if(!window.supabase?.createClient){
-   showAuthMode("login");
-   $("#desk-auth-message").textContent="Supabase client library did not load. Check the CDN connection and refresh.";
+   showAuthMode("setup");
+   const note=$("#desk-setup-panel .desk-auth-foot");
+   if(note)note.textContent="The Supabase client library did not load. Check your internet connection or try again after refreshing this page.";
    return;
   }
-  client=window.supabase.createClient(url,key);
+  try{
+   client=window.supabase.createClient(url,key);
+  }catch(error){
+   showAuthMode("setup");
+   const note=$("#desk-setup-panel .desk-auth-foot");
+   if(note)note.textContent="The Supabase URL or publishable key looks invalid. Recheck js/config.js and deploy again. Details: "+friendlyError(error);
+   return;
+  }
   bindEventsOnceAuthReady();
   client.auth.onAuthStateChange((event,session)=>{
-   if(event==="SIGNED_OUT"||!session){currentUser=null;activeUserId="";showAuthMode("login")}
-   else{currentUser=session.user;if(activeUserId!==session.user.id||$("#studio-desk-app").hidden)setTimeout(()=>enterApp(),0)}
+   if(event==="SIGNED_OUT"||!session){
+    currentUser=null;activeUserId="";leads=[];quotes=[];quoteLeadSnapshot=null;
+    showAuthMode("login");
+   }else{
+    currentUser=session.user;
+    if(activeUserId!==session.user.id||$("#studio-desk-app").hidden)setTimeout(()=>enterApp(),0);
+   }
   });
   try{
    const result=await client.auth.getSession();
