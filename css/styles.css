@@ -8,3 +8,9 @@
 :focus-visible{outline:3px solid #c28d3e;outline-offset:3px}
 .nav-links a:focus-visible,.footer a:focus-visible{border-radius:5px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+/* Shared process timeline cards */
+.paint-process{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.paint-step{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+.paint-step>b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--navy);color:var(--gold2);margin-bottom:15px}
+@media(max-width:900px){.paint-process{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.paint-process{grid-template-columns:1fr}}
