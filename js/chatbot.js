@@ -69,9 +69,9 @@
  ];
 
  const labels={
-  en:{greeting:"Hi! I'm the Parvathi LocalWeb Studio assistant. Ask about websites, pricing or the next steps.",quick:"Quick questions",actions:"Ready to take the next step?",packages:"View packages",project:"Start a project",whatsapp:"Chat on WhatsApp",unknown:"I couldn't confidently match that question. Try one of the topics below, view the FAQs, or contact us directly.",faq:"Read all FAQs",sent:"WhatsApp will open with a draft message. Review it and press Send when you're ready."},
-  kn:{greeting:"ನಮಸ್ಕಾರ! ನಾನು Parvathi LocalWeb Studio ಸಹಾಯಕ. ವೆಬ್‌ಸೈಟ್, ಬೆಲೆ ಅಥವಾ ಮುಂದಿನ ಹಂತಗಳ ಬಗ್ಗೆ ಕೇಳಿ.",quick:"ತ್ವರಿತ ಪ್ರಶ್ನೆಗಳು",actions:"ಮುಂದಿನ ಹಂತಕ್ಕೆ ಸಿದ್ಧವೇ?",packages:"ಪ್ಯಾಕೇಜ್‌ಗಳನ್ನು ನೋಡಿ",project:"ಯೋಜನೆ ಪ್ರಾರಂಭಿಸಿ",whatsapp:"WhatsAppನಲ್ಲಿ ಚಾಟ್ ಮಾಡಿ",unknown:"ನಿಮ್ಮ ಪ್ರಶ್ನೆಯನ್ನು ಖಚಿತವಾಗಿ ಗುರುತಿಸಲಾಗಲಿಲ್ಲ. ಕೆಳಗಿನ ವಿಷಯಗಳನ್ನು ಪ್ರಯತ್ನಿಸಿ, FAQ ನೋಡಿ ಅಥವಾ ನೇರವಾಗಿ ಸಂಪರ್ಕಿಸಿ.",faq:"ಎಲ್ಲಾ FAQ ನೋಡಿ",sent:"WhatsApp ಕರಡು ಸಂದೇಶದೊಂದಿಗೆ ತೆರೆಯುತ್ತದೆ. ಪರಿಶೀಲಿಸಿ ಸಿದ್ಧವಾದಾಗ Send ಒತ್ತಿ."},
-  hi:{greeting:"नमस्ते! मैं Parvathi LocalWeb Studio सहायक हूँ। वेबसाइट, कीमत या अगले कदमों के बारे में पूछें।",quick:"त्वरित सवाल",actions:"अगला कदम उठाने के लिए तैयार?",packages:"पैकेज देखें",project:"प्रोजेक्ट शुरू करें",whatsapp:"WhatsApp पर चैट करें",unknown:"मैं इस सवाल को निश्चित रूप से समझ नहीं पाया। नीचे दिए विषय चुनें, FAQ देखें या सीधे संपर्क करें।",faq:"सभी FAQ पढ़ें",sent:"WhatsApp एक ड्राफ़्ट संदेश के साथ खुलेगा। जाँचें और तैयार होने पर Send दबाएँ।"}
+  en:{greeting:"Hi! I'm the Parvathi LocalWeb Studio assistant. Ask about websites, pricing or the next steps.",quick:"Quick questions",actions:"Ready to take the next step?",packages:"View packages",project:"Start a project",whatsapp:"Chat on WhatsApp",unknown:"I couldn't confidently match that question. Try one of the topics below, view the FAQs, or contact us directly.",faq:"Read all FAQs",sent:"WhatsApp will open with a draft message. Review it and press Send when you're ready.",thinking:"Checking that for you…",tooLong:"Please keep your question under 500 characters."},
+  kn:{greeting:"ನಮಸ್ಕಾರ! ನಾನು Parvathi LocalWeb Studio ಸಹಾಯಕ. ವೆಬ್‌ಸೈಟ್, ಬೆಲೆ ಅಥವಾ ಮುಂದಿನ ಹಂತಗಳ ಬಗ್ಗೆ ಕೇಳಿ.",quick:"ತ್ವರಿತ ಪ್ರಶ್ನೆಗಳು",actions:"ಮುಂದಿನ ಹಂತಕ್ಕೆ ಸಿದ್ಧವೇ?",packages:"ಪ್ಯಾಕೇಜ್‌ಗಳನ್ನು ನೋಡಿ",project:"ಯೋಜನೆ ಪ್ರಾರಂಭಿಸಿ",whatsapp:"WhatsAppನಲ್ಲಿ ಚಾಟ್ ಮಾಡಿ",unknown:"ನಿಮ್ಮ ಪ್ರಶ್ನೆಯನ್ನು ಖಚಿತವಾಗಿ ಗುರುತಿಸಲಾಗಲಿಲ್ಲ. ಕೆಳಗಿನ ವಿಷಯಗಳನ್ನು ಪ್ರಯತ್ನಿಸಿ, FAQ ನೋಡಿ ಅಥವಾ ನೇರವಾಗಿ ಸಂಪರ್ಕಿಸಿ.",faq:"ಎಲ್ಲಾ FAQ ನೋಡಿ",sent:"WhatsApp ಕರಡು ಸಂದೇಶದೊಂದಿಗೆ ತೆರೆಯುತ್ತದೆ. ಪರಿಶೀಲಿಸಿ ಸಿದ್ಧವಾದಾಗ Send ಒತ್ತಿ.",thinking:"ನಿಮಗಾಗಿ ಪರಿಶೀಲಿಸುತ್ತಿದ್ದೇನೆ…",tooLong:"ದಯವಿಟ್ಟು ನಿಮ್ಮ ಪ್ರಶ್ನೆಯನ್ನು 500 ಅಕ್ಷರಗಳೊಳಗೆ ಇರಿಸಿ."},
+  hi:{greeting:"नमस्ते! मैं Parvathi LocalWeb Studio सहायक हूँ। वेबसाइट, कीमत या अगले कदमों के बारे में पूछें।",quick:"त्वरित सवाल",actions:"अगला कदम उठाने के लिए तैयार?",packages:"पैकेज देखें",project:"प्रोजेक्ट शुरू करें",whatsapp:"WhatsApp पर चैट करें",unknown:"मैं इस सवाल को निश्चित रूप से समझ नहीं पाया। नीचे दिए विषय चुनें, FAQ देखें या सीधे संपर्क करें।",faq:"सभी FAQ पढ़ें",sent:"WhatsApp एक ड्राफ़्ट संदेश के साथ खुलेगा। जाँचें और तैयार होने पर Send दबाएँ।",thinking:"मैं आपके लिए जाँच रहा हूँ…",tooLong:"कृपया अपना सवाल 500 अक्षरों से कम रखें।"}
  };
  const suggestions={
   en:[["Pricing","What are your website prices?"],["Timing","How long does a website take?"],["Services","What services do you offer?"],["Contact","How can I contact you?"],["AI","Does the chatbot use AI?"]],
@@ -105,6 +105,15 @@
   bubble.textContent=text;
   messages.appendChild(bubble);
   messages.scrollTop=messages.scrollHeight;
+ }
+ function addPendingBubble(text){
+  const bubble=document.createElement("div");
+  bubble.className="bubble bot";
+  bubble.textContent=text;
+  bubble.setAttribute("aria-label",text);
+  messages.appendChild(bubble);
+  messages.scrollTop=messages.scrollHeight;
+  return bubble;
  }
  function buildActionLinks(){
   const shelf=document.createElement("div");
@@ -165,14 +174,38 @@
   else localFallback();
   messages.scrollTop=messages.scrollHeight;
  }
- function answer(question){
+ async function answer(question){
   const value=String(question||"").trim();
   if(!value)return;
+  if(value.length>500){addBubble(labels[language()].tooLong,"bot");return;}
   addBubble(value,"user");
   input.value="";
   const match=findAnswer(value);
-  if(match)addBubble(match[language()]||match.en,"bot");
-  else addBubble(labels[language()].unknown,"bot");
+  if(match){
+   addBubble(match[language()]||match.en,"bot");
+   messages.scrollTop=messages.scrollHeight;
+   return;
+  }
+  const endpoint=String(config.aiEndpoint||"").trim();
+  if(endpoint){
+   const pending=addPendingBubble(labels[language()].thinking);
+   try{
+    const response=await fetch(endpoint,{
+     method:"POST",
+     headers:{"Content-Type":"application/json"},
+     body:JSON.stringify({message:value,language:language()})
+    });
+    if(!response.ok)throw new Error("Assistant endpoint unavailable");
+    const data=await response.json();
+    pending.remove();
+    addBubble(typeof data.reply==="string"&&data.reply.trim()?data.reply:labels[language()].unknown,"bot");
+   }catch(_error){
+    pending.remove();
+    addBubble(labels[language()].unknown,"bot");
+   }
+  }else{
+   addBubble(labels[language()].unknown,"bot");
+  }
   messages.scrollTop=messages.scrollHeight;
  }
  function setOpen(open){
