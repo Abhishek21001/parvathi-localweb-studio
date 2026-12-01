@@ -8,7 +8,7 @@ The Studio Desk now expects:
 - A Supabase project
 - The SQL schema in this repository, applied once
 - An owner user created in Supabase Authentication
-- The Supabase Project URL and browser-safe publishable key added to `js/config.js`
+- The Supabase Project URL and browser-safe publishable key already configured in `js/config.js`
 
 The site deliberately has no public sign-up form. Create the owner account from the Supabase dashboard.
 
@@ -21,13 +21,11 @@ The site deliberately has no public sign-up form. Create the owner account from 
 
 Supabase's current Free plan includes 500 MB of database storage and 50,000 monthly active users. Free projects may pause after one week of inactivity; the Free plan does not include automatic database backups. Review the [current plan details](https://supabase.com/pricing) before relying on it for important business records.
 
-## 2. Create the CRM tables and security policies
+## 2. CRM tables and security policies (already applied)
 
-1. In the Supabase project, open **SQL Editor**.
-2. Choose **New query**.
-3. Open the [schema.sql file in this repository](https://github.com/Abhishek21001/parvathi-localweb-studio/blob/main/supabase/schema.sql).
-4. Copy the entire SQL file into the SQL Editor.
-5. Press **Run** and confirm it completes successfully.
+The CRM schema has already been applied to the `parvathi-studio-desk` Supabase project in the South Asia (Mumbai) region. The migration creates both CRM tables, indexes, grants, and the row-level security policies listed below.
+
+You do not need to run the SQL again. The source SQL remains in [schema.sql](https://github.com/Abhishek21001/parvathi-localweb-studio/blob/main/supabase/schema.sql) for reference and future environment setup.
 
 This creates:
 - `studio_leads` for customer enquiries
@@ -40,39 +38,22 @@ Do not skip the SQL policies. The browser-safe key is only safe to publish when 
 ## 3. Create your owner login
 
 1. In Supabase, open **Authentication → Users**.
-2. Choose **Add user** / **Create new user**.
-3. Enter the email address you want to use for Studio Desk sign-in and set a strong password.
-4. Confirm/create the user.
-5. Keep public email sign-ups disabled in the Auth provider settings; manage any future accounts from the dashboard.
+2. Click **Add user** and choose the option to create a user with an email and password (not public self-sign-up).
+3. Use the studio owner's email address and set a strong, unique password.
+4. Confirm/create the user and ensure the email is confirmed if the dashboard offers that option.
+5. In **Authentication → Settings / General configuration**, turn off **Allow new users to sign up**. This still lets the owner account sign in, but prevents visitors from creating their own accounts. Manage any future accounts from the dashboard.
 
 There is no registration form on the public Studio Desk page. This prevents random visitors from creating accounts through the site.
 
-## 4. Copy the Project URL and publishable key
+## 4. Supabase website configuration (already committed)
 
-1. Open **Project Settings → API Keys** (the screen may also show the API URL under Project Settings → API).
-2. Copy the **Project URL**.
-3. Copy the **publishable key**. Current keys commonly begin with `sb_publishable_`. A legacy `anon` public key is also intended for browser clients.
-4. Do not copy any key labelled `service_role`, `secret`, or private.
+The Project URL and browser-safe publishable key are already configured in [js/config.js](https://github.com/Abhishek21001/parvathi-localweb-studio/blob/main/js/config.js). This uses only a publishable key; no database password, service-role key, or secret key is included.
 
 The Supabase JavaScript client is loaded through its documented CDN build. See the [JavaScript installation guide](https://supabase.com/docs/reference/javascript/installing).
 
-## 5. Add the two public values to GitHub
+Do not replace the publishable key with a key labelled `service_role`, `secret`, or private.
 
-1. Open [js/config.js in GitHub](https://github.com/Abhishek21001/parvathi-localweb-studio/blob/main/js/config.js).
-2. Click the pencil icon to edit.
-3. Find these two empty settings:
-
-```js
-supabaseUrl: "",
-supabasePublishableKey: ""
-```
-
-4. Paste the Project URL and publishable key between the quotes. Keep the surrounding quotes and commas.
-5. Commit the change to the `main` branch.
-
-The publishable key is designed to be used in browser code. It is not a database password. **Never place a service-role key, secret key, database password or other private credential in `js/config.js`, HTML, JavaScript or a public GitHub repository.**
-
-## 6. Wait for the Cloudflare Pages deployment
+## 5. Wait for the Cloudflare Pages deployment
 
 1. Open [Cloudflare Dashboard](https://dash.cloudflare.com/).
 2. Open **Workers & Pages → parvathi-localweb-studio → Deployments**.
@@ -80,7 +61,7 @@ The publishable key is designed to be used in browser code. It is not a database
 4. Open [Studio Desk](https://parvathi-localweb-studio.pages.dev/studio-desk.html).
 5. Sign in with the owner email and password created in step 3.
 
-## 7. Bring over records from the old browser-only Studio Desk
+## 6. Bring over records from the old browser-only Studio Desk
 
 If this same browser still has your old Studio Desk records, the cloud workspace will show an **Old browser records found** prompt after sign-in.
 
