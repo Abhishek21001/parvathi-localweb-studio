@@ -140,7 +140,7 @@
   const message = [
    "New website project enquiry — " + (cfg.businessName || "Parvathi LocalWeb Studio"),
    ...labels.map(([key,label]) => label + ": " + (data.get(key) || "Not provided"))
-  ].join("\\n");
+  ].join("\n");
   openWhatsApp(message);
  });
  const paintingForm = $("#paint-form");
