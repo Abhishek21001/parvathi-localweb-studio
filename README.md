@@ -68,3 +68,8 @@ The previous browser-only data is not deleted. When the same browser is used aft
 The current policy is owner-only. Additional staff accounts would have isolated records unless a deliberate team/organization permission model is built. Supabase Free projects may pause after inactivity and do not include automatic database backups, so export backups regularly. See the [setup guide](SUPABASE-SETUP.md) and [current Supabase pricing](https://supabase.com/pricing).
 
 Quote sharing opens WhatsApp addressed to the selected customer's phone number when valid. The quote PDF must be created with Print / Save PDF and attached separately by the user; WhatsApp does not automatically attach it.
+
+## Automatic public enquiry capture
+The public Contact, Start a Project, portfolio demo and painting demo forms keep the WhatsApp draft flow and also submit a background lead record to the `submit-public-enquiry` Supabase Edge Function. The function saves records under the studio owner account; it does not grant anonymous users direct write or read access to the CRM tables.
+
+The intake function checks the allowed Cloudflare Pages origin, validates form fields, uses a honeypot, applies a database-backed limit of five submissions per connection per 15-minute window, and stores only a hashed connection identifier in a private rate-limit table (cleaned after two days). Public forms show a privacy disclosure and link to `privacy.html`. The Edge Function is deployed with JWT verification disabled because the form is public; its handler enforces the origin, validation and rate-limit checks and uses a server-side Supabase secret key. Do not copy that secret into the website or GitHub.
