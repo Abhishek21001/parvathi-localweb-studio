@@ -10,7 +10,7 @@
  let toastTimer=null;
 
  function uid(){return "id-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8)}
- function today(){return new Date().toISOString().slice(0,10)}
+ function today(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-")}
  function fmt(value){return money.format(Number(value)||0)}
  function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]))}
  function safeNumber(value){const n=Number(value);return Number.isFinite(n)&&n>0?n:0}
@@ -138,7 +138,7 @@
  }
  function resetQuote(){
   $("#quote-form").reset();$("#quote-id").value="";$("#quote-id").dataset.number="";
-  $("#quote-date").value=today();const valid=new Date();valid.setDate(valid.getDate()+14);$("#quote-valid").value=valid.toISOString().slice(0,10);
+  $("#quote-date").value=today();const valid=new Date();valid.setDate(valid.getDate()+14);$("#quote-valid").value=[valid.getFullYear(),String(valid.getMonth()+1).padStart(2,"0"),String(valid.getDate()).padStart(2,"0")].join("-");
   $("#quote-items").innerHTML="";addQuoteItem();$("#quote-feedback").textContent="";
   updateQuotePreview();
  }
@@ -207,7 +207,7 @@
   toast("Backup exported. Keep the file somewhere safe.");
  }
  function downloadFile(name,content,type){
-  const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const link=document.createElement("a");link.href=url;link.download=name;document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(url);
+  const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const link=document.createElement("a");link.href=url;link.download=name;document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
  }
  function importBackup(file){
   if(!file)return;
