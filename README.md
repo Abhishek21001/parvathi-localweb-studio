@@ -55,3 +55,10 @@ The on-page FAQ assistant provides English, Kannada and Hindi answers, typo-tole
 Five distinct business concepts are available under `projects/`: restaurant (Olive & Ember), salon (Studio Aura), fitness (Form Club), interiors (Casa Forma) and painting contractor (Parvathi Painting Contractor). The first four use a shared responsive design system in `css/demos.css`, with separate visual themes and enquiry sections. Demo forms prepare a website enquiry to the studio WhatsApp number; they do not book a real table, salon appointment, gym session or interior design consultation.
 
 All photos and sample menu/service information used in the concepts are illustrative. Replace them with client-approved assets and verified business information before delivering a site as a real client's website.
+
+## Studio Desk (browser-only internal utility)
+Open `/studio-desk.html` to use the private-by-convention Studio Desk page. It includes local enquiry records, pipeline statuses, a quotation builder with print-to-PDF support, a project board, and JSON backup/restore. It is intentionally not linked in the public website navigation and includes `noindex,nofollow`.
+
+**Important limitations:** this is a static browser-only prototype. It has no login, authorization, cloud database, server-side storage or multi-device synchronization. Records live in the current browser profile's local storage. Anyone with access to that browser profile may be able to open the page and see its records. Do not treat the unlisted URL or `noindex` setting as security. Do not store passwords, payment data or highly sensitive customer information. Export backups and keep them securely. Before using this for a team or storing real customer records at scale, replace it with a secured backend, authenticated access and a proper database.
+
+Quote sharing opens WhatsApp addressed to the selected customer's phone number when a valid number is present. The quote PDF must be created with Print / Save PDF and attached separately by the user; the browser cannot attach it automatically to a WhatsApp draft.
