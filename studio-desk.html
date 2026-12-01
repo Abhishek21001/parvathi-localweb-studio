@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" translate="no">
+<head>
+<meta charset="utf-8"><meta name="google" content="notranslate"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio Desk | Parvathi LocalWeb Studio</title>
+<meta name="description" content="Private browser-based lead, quote and project tracker for Parvathi LocalWeb Studio.">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#101c2c">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="css/styles.css"><link rel="stylesheet" href="css/studio-desk.css">
+</head>
+<body class="desk-body">
+<header class="desk-topbar">
+ <a class="brand" href="index.html"><span class="brand-mark">P</span><span>PARVATHI<small>STUDIO DESK</small></span></a>
+ <div class="desk-top-actions"><span class="desk-local-pill"><i></i> Browser-only workspace</span><a class="btn outline small" href="index.html">View public website ↗</a></div>
+</header>
+<main class="desk-wrap">
+ <section class="desk-welcome">
+  <div><span class="eyebrow">Your business workspace</span><h1>Studio Desk<span>.</span></h1><p>Track enquiries, prepare quotes and keep each project moving.</p></div>
+  <div class="desk-today"><span>Today</span><strong id="today-label">—</strong></div>
+ </section>
+ <aside class="desk-warning" role="note">
+  <strong><span aria-hidden="true">ⓘ</span> Important privacy note</strong>
+  <p>This first version saves records only in this browser on this device. It has no login, cloud sync or server backup. Anyone using this same browser profile may be able to open it. Do not store passwords, payment details or highly sensitive customer information here. Export backups and keep them somewhere safe.</p>
+ </aside>
+ <nav class="desk-tabs" aria-label="Studio Desk sections">
+  <button class="desk-tab active" type="button" data-tab="dashboard">Overview</button>
+  <button class="desk-tab" type="button" data-tab="leads">Enquiries <span id="lead-tab-count">0</span></button>
+  <button class="desk-tab" type="button" data-tab="quotes">Quotes <span id="quote-tab-count">0</span></button>
+  <button class="desk-tab" type="button" data-tab="projects">Projects</button>
+ </nav>
+
+ <section class="desk-panel active" id="panel-dashboard">
+  <div class="desk-metrics">
+   <article class="desk-metric"><span>Total enquiries</span><strong id="metric-leads">0</strong><small>All recorded leads</small></article>
+   <article class="desk-metric"><span>Need follow-up</span><strong id="metric-followup">0</strong><small>Open or due enquiries</small></article>
+   <article class="desk-metric"><span>Quotes prepared</span><strong id="metric-quotes">0</strong><small>Saved quotation drafts</small></article>
+   <article class="desk-metric"><span>Active projects</span><strong id="metric-projects">0</strong><small>Won / in progress</small></article>
+  </div>
+  <div class="desk-dashboard-grid">
+   <section class="desk-card">
+    <div class="desk-card-head"><div><span class="desk-kicker">Pipeline</span><h2>Enquiry status</h2></div><button class="text-button" type="button" data-open-tab="leads">View enquiries →</button></div>
+    <div class="pipeline-list" id="pipeline-list"><p class="desk-empty">Your enquiry pipeline will appear here.</p></div>
+   </section>
+   <section class="desk-card">
+    <div class="desk-card-head"><div><span class="desk-kicker">Latest activity</span><h2>Recent enquiries</h2></div><button class="text-button" type="button" data-open-tab="leads">Open list →</button></div>
+    <div id="recent-leads" class="recent-leads"><p class="desk-empty">No enquiries yet. Add your first one.</p></div>
+   </section>
+  </div>
+  <section class="desk-card backup-card">
+   <div><span class="desk-kicker">Your data</span><h2>Backup and restore</h2><p>Export your leads and quotes as a JSON backup. You can import that file later in this same browser-based tool.</p></div>
+   <div class="backup-actions"><button class="btn dark" type="button" id="export-backup">Export backup</button><label class="btn outline file-button" for="import-backup">Import backup<input id="import-backup" type="file" accept="application/json,.json" hidden></label><button class="text-button danger-text" type="button" id="clear-data">Clear all local data</button></div>
+  </section>
+ </section>
+
+ <section class="desk-panel" id="panel-leads">
+  <div class="desk-section-title"><div><span class="desk-kicker">Customer pipeline</span><h2>Enquiries</h2><p>Record new enquiries and track what needs to happen next.</p></div><button class="btn gold" type="button" id="new-lead">+ Add enquiry</button></div>
+  <div class="desk-lead-layout">
+   <section class="desk-card" id="lead-editor">
+    <div class="desk-card-head"><div><span class="desk-kicker">Lead details</span><h3 id="lead-form-title">Add an enquiry</h3></div><button class="text-button" type="button" id="reset-lead">Clear form</button></div>
+    <form id="lead-form" class="desk-form">
+     <input id="lead-id" type="hidden">
+     <label>Customer name *<input name="name" required maxlength="100" placeholder="e.g. Priya Sharma"></label>
+     <label>Phone / WhatsApp *<input name="phone" required maxlength="25" inputmode="tel" placeholder="+91..."></label>
+     <label>Email<input name="email" type="email" maxlength="120" placeholder="customer@example.com"></label>
+     <label>Business name<input name="business" maxlength="120" placeholder="Business or brand"></label>
+     <label>Enquiry source<select name="source"><option>WhatsApp</option><option>Phone call</option><option>Website form</option><option>Referral</option><option>Instagram / social</option><option>Other</option></select></label>
+     <label>Service interested in<select name="service"><option>Business website</option><option>One-page website</option><option>Multi-page website</option><option>AI-enhanced website</option><option>Website redesign</option><option>Other</option></select></label>
+     <label>Estimated project value (₹)<input name="value" type="number" min="0" step="1" placeholder="Optional"></label>
+     <label>Current status<select name="status" id="lead-status"><option>New</option><option>Contacted</option><option>Quote sent</option><option>Follow-up</option><option>Won</option><option>In progress</option><option>Completed</option><option>Lost</option></select></label>
+     <label>Next follow-up date<input name="followUp" type="date"></label>
+     <label class="wide-field">Notes<textarea name="notes" rows="3" maxlength="1200" placeholder="Requirements, preferred timeline, next action..."></textarea></label>
+     <div class="wide-field form-actions"><button class="btn gold" type="submit" id="save-lead">Save enquiry</button><span class="form-feedback" id="lead-feedback" aria-live="polite"></span></div>
+    </form>
+   </section>
+   <section class="desk-card lead-list-card">
+    <div class="desk-card-head"><div><span class="desk-kicker">Your contacts</span><h3>All enquiries</h3></div><span class="count-label" id="lead-list-count">0 records</span></div>
+    <div class="desk-filters"><input id="lead-search" type="search" placeholder="Search name, business or phone..." aria-label="Search enquiries"><select id="lead-filter" aria-label="Filter by status"><option value="">All statuses</option><option>New</option><option>Contacted</option><option>Quote sent</option><option>Follow-up</option><option>Won</option><option>In progress</option><option>Completed</option><option>Lost</option></select></div>
+    <div class="table-scroll"><table class="desk-table"><thead><tr><th>Customer</th><th>Service / value</th><th>Status</th><th>Next follow-up</th><th>Actions</th></tr></thead><tbody id="leads-table"><tr><td colspan="5" class="desk-empty-cell">No enquiries yet.</td></tr></tbody></table></div>
+   </section>
+  </div>
+ </section>
+
+ <section class="desk-panel" id="panel-quotes">
+  <div class="desk-section-title"><div><span class="desk-kicker">Pricing and proposals</span><h2>Quotation builder</h2><p>Create a professional estimate and print it or save it as a PDF.</p></div></div>
+  <div class="desk-quote-layout">
+   <section class="desk-card">
+    <div class="desk-card-head"><div><span class="desk-kicker">Build a quote</span><h3>Quote details</h3></div><button class="text-button" type="button" id="new-quote">New quote</button></div>
+    <form id="quote-form" class="desk-form">
+     <input id="quote-id" type="hidden">
+     <label>Customer / enquiry *<select name="leadId" id="quote-lead" required><option value="">Select an enquiry</option></select></label>
+     <label>Package<select name="package" id="quote-package"><option>Custom project</option><option>Starter website</option><option>Business website</option><option>AI-enhanced website</option><option>Website redesign</option></select></label>
+     <label>Quote date<input name="date" type="date" id="quote-date" required></label>
+     <label>Valid until<input name="validUntil" type="date" id="quote-valid"></label>
+     <div class="wide-field">
+      <div class="line-items-head"><strong>Items / services</strong><button class="text-button" type="button" id="add-quote-item">+ Add line</button></div>
+      <div id="quote-items" class="quote-items"></div>
+     </div>
+     <label>Discount (₹)<input name="discount" id="quote-discount" type="number" min="0" step="1" value="0"></label>
+     <label>Tax / GST (%) <span class="optional-label">only when applicable</span><input name="tax" id="quote-tax" type="number" min="0" max="100" step="0.01" value="0"></label>
+     <label class="wide-field">Scope, timeline and terms<textarea name="terms" id="quote-terms" rows="4">Final scope, delivery schedule and payment milestones will be confirmed in writing before work begins. Domain, premium tools and third-party usage charges are separate unless listed above.</textarea></label>
+     <div class="wide-field quote-total-editor"><span>Estimated total</span><strong id="quote-total">₹0</strong></div>
+     <div class="wide-field form-actions"><button class="btn gold" type="submit">Save quotation</button><button class="btn outline" id="print-quote" type="button">Print / Save PDF</button></div>
+     <span class="form-feedback wide-field" id="quote-feedback" aria-live="polite"></span>
+    </form>
+   </section>
+   <div class="desk-quote-side">
+    <section class="desk-card"><div class="desk-card-head"><div><span class="desk-kicker">Saved estimates</span><h3>Quote history</h3></div><span class="count-label" id="quote-list-count">0 quotes</span></div><div id="quotes-list" class="quotes-list"><p class="desk-empty">Saved quotes will appear here.</p></div></section>
+    <section class="desk-card quote-preview-card"><div class="desk-card-head"><div><span class="desk-kicker">Live preview</span><h3>Customer quotation</h3></div></div><div id="quote-preview" class="quote-preview"><div class="quote-preview-empty">Select an enquiry and add at least one item to preview a quote.</div></div><div class="quote-share-actions"><button class="btn outline small" type="button" id="copy-quote">Copy summary</button><button class="btn dark small" type="button" id="whatsapp-quote">Send summary on WhatsApp ↗</button></div></section>
+   </div>
+  </div>
+ </section>
+
+ <section class="desk-panel" id="panel-projects">
+  <div class="desk-section-title"><div><span class="desk-kicker">Delivery tracker</span><h2>Projects</h2><p>Enquiries marked Won, In progress or Completed appear here. Change status in the Enquiries tab.</p></div><button class="btn outline" type="button" data-open-tab="leads">Manage enquiries</button></div>
+  <div class="desk-card"><div class="desk-card-head"><div><span class="desk-kicker">Work in motion</span><h3>Project board</h3></div><span class="count-label" id="project-list-count">0 projects</span></div><div id="projects-list" class="project-board"><p class="desk-empty">No projects yet. Mark an enquiry as Won or In progress to track it here.</p></div></div>
+ </section>
+ <p class="desk-storage-note">Studio Desk v1 · Data stays in this browser's local storage. For multi-device use, team access or secure authentication, connect a proper database and backend before using it with real customer data.</p>
+</main>
+<section id="quote-print-sheet" aria-hidden="true"></section>
+<div class="desk-toast" id="desk-toast" role="status" aria-live="polite"></div>
+<script src="js/config.js"></script><script src="js/studio-desk.js"></script>
+</body></html>
