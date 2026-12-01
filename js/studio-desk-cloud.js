@@ -13,6 +13,8 @@
  let quotes=[];
  let toastTimer=null;
  let quoteLeadSnapshot=null;
+ let workspaceEventsBound=false;
+ let activeUserId="";
 
  function today(){
   const d=new Date();
@@ -345,11 +347,19 @@
    if(result.error)throw result.error;
    idMap.set(old.id,result.data.id);importedLeads.push(result.data);
   }
+  const usedQuoteNumbers=new Set(quotes.map(q=>q.number));
+  function nextImportedQuoteNumber(){
+   const year=new Date().getFullYear();
+   let n=1,number="";
+   do{number="PLW-"+year+"-"+String(n++).padStart(3,"0")}while(usedQuoteNumbers.has(number));
+   usedQuoteNumbers.add(number);
+   return number;
+  }
   for(const old of parsed.quotes){
    const oldLeadId=old.leadId||old.lead_id||null;
    const matched=importedLeads.find(l=>l.id===idMap.get(oldLeadId))||leads.find(l=>l.id===oldLeadId)||null;
    const customer=old.lead||{};
-   const quoteNumber=makeQuoteNumber();
+   const quoteNumber=nextImportedQuoteNumber();
    const itemRows=Array.isArray(old.items)?old.items:[];
    const subtotal=safeNumber(old.subtotal)||itemRows.reduce((sum,i)=>sum+(safeNumber(i.price)*Math.max(1,Number(i.quantity)||1)),0);
    const discount=safeNumber(old.discount);
@@ -429,21 +439,6 @@
   }catch(error){toast(friendlyError(error))}
  }
  function bindEvents(){
-  $("#desk-login-form").addEventListener("submit",async event=>{
-   event.preventDefault();
-   const button=$("#desk-login-button"),message=$("#desk-auth-message");
-   button.disabled=true;message.textContent="Signing in…";
-   try{
-    const result=await client.auth.signInWithPassword({email:$("#desk-login-email").value.trim(),password:$("#desk-login-password").value});
-    if(result.error)throw result.error;
-    currentUser=result.data.user;await enterApp();
-   }catch(error){message.textContent=friendlyError(error)}
-   finally{button.disabled=false}
-  });
-  $("#desk-signout").addEventListener("click",async()=>{
-   const result=await client.auth.signOut();
-   if(result.error)toast(friendlyError(result.error));
-  });
   $$(".desk-tab").forEach(btn=>btn.addEventListener("click",()=>switchTab(btn.dataset.tab)));
   $$("[data-open-tab]").forEach(btn=>btn.addEventListener("click",()=>switchTab(btn.dataset.openTab)));
   $("#lead-form").addEventListener("submit",saveLead);
@@ -485,13 +480,20 @@
   $("#migrate-local-data").addEventListener("click",migrateLocalData);
  }
  async function enterApp(){
+  if(!currentUser)return;
+  if(activeUserId===currentUser.id&&!$("#studio-desk-app").hidden){
+   await loadData();
+   return;
+  }
+  activeUserId=currentUser.id;
   showApp();
   $("#today-label").textContent=new Intl.DateTimeFormat("en-IN",{dateStyle:"full"}).format(new Date());
   try{
    await loadData();
-   bindEvents();
+   if(!workspaceEventsBound){bindEvents();workspaceEventsBound=true}
    resetLead();populateLeadOptions();resetQuote();renderAll();
   }catch(error){
+   activeUserId="";
    $("#desk-auth").hidden=false;$("#studio-desk-app").hidden=true;
    $("#desk-login-panel").hidden=false;$("#desk-setup-panel").hidden=true;$("#desk-loading-panel").hidden=true;
    $("#desk-auth-message").textContent=friendlyError(error);
@@ -512,8 +514,8 @@
   client=window.supabase.createClient(url,key);
   bindEventsOnceAuthReady();
   client.auth.onAuthStateChange((event,session)=>{
-   if(event==="SIGNED_OUT"||!session){currentUser=null;showAuthMode("login")}
-   else{currentUser=session.user;setTimeout(()=>enterApp(),0)}
+   if(event==="SIGNED_OUT"||!session){currentUser=null;activeUserId="";showAuthMode("login")}
+   else{currentUser=session.user;if(activeUserId!==session.user.id||$("#studio-desk-app").hidden)setTimeout(()=>enterApp(),0)}
   });
   try{
    const result=await client.auth.getSession();
