@@ -4,10 +4,10 @@
  const $ = (selector, root = document) => root.querySelector(selector);
  const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
  const words = {
-  en:{home:"Home",services:"Services",portfolio:"Portfolio",about:"About",pricing:"Pricing",faq:"FAQ",contact:"Contact",quote:"Get a quote"},
-  kn:{home:"ಮುಖಪುಟ",services:"ಸೇವೆಗಳು",portfolio:"ಪೋರ್ಟ್‌ಫೋಲಿಯೊ",about:"ನಮ್ಮ ಬಗ್ಗೆ",pricing:"ಬೆಲೆ",faq:"ಪ್ರಶ್ನೋತ್ತರ",contact:"ಸಂಪರ್ಕಿಸಿ",quote:"ಬೆಲೆ ಕೇಳಿ"},
-  hi:{home:"होम",services:"सेवाएँ",portfolio:"पोर्टफोलियो",about:"हमारे बारे में",pricing:"कीमत",faq:"सामान्य प्रश्न",contact:"संपर्क",quote:"कोटेशन लें"}
- };
+  en:{home:"Home",services:"Services",portfolio:"Portfolio",about:"About",pricing:"Pricing",process:"How it works",faq:"FAQ",contact:"Contact",quote:"Get a quote"},
+  kn:{home:"ಮುಖಪುಟ",services:"ಸೇವೆಗಳು",portfolio:"ಪೋರ್ಟ್‌ಫೋಲಿಯೊ",about:"ನಮ್ಮ ಬಗ್ಗೆ",pricing:"ಬೆಲೆ",process:"ವಿಧಾನ",faq:"ಪ್ರಶ್ನೋತ್ತರ",contact:"ಸಂಪರ್ಕಿಸಿ",quote:"ಬೆಲೆ ಕೇಳಿ"},
+  hi:{home:"होम",services:"सेवाएँ",portfolio:"पोर्टफोलियो",about:"हमारे बारे में",pricing:"कीमत",process:"काम करने का तरीका",faq:"सामान्य प्रश्न",contact:"संपर्क",quote:"कोटेशन लें"}
+ };;
  let lang = localStorage.getItem("plw-lang") || "en";
  const phoneDigits = String(cfg.whatsappNumber || "").replace(/\D/g, "");
  const emailAddress = String(cfg.email || "").trim();
@@ -30,18 +30,28 @@
  });
  applyLang();
 
- // Add the FAQ link to the main site navigation without changing the demo-site menus.
+ // Add the process and FAQ links to the main site navigation without changing demo-site menus.
  if (!location.pathname.includes("/projects/")) {
   $$(".nav-links").forEach(nav => {
-   if (!$('a[href="faq.html"]', nav)) {
-    const link = document.createElement("a");
-    link.href = "faq.html";
-    link.dataset.i18n = "faq";
-    link.textContent = (words[lang] || words.en).faq;
-    const contactLink = $('a[href="contact.html"]', nav);
-    nav.insertBefore(link, contactLink || null);
-   }
+   const contactLink = $('a[href="contact.html"]', nav);
+   [{href:"how-it-works.html",key:"process"},{href:"faq.html",key:"faq"}].forEach(item => {
+    if (!$('a[href="' + item.href + '"]', nav)) {
+     const link = document.createElement("a");
+     link.href = item.href;
+     link.dataset.i18n = item.key;
+     link.textContent = (words[lang] || words.en)[item.key];
+     nav.insertBefore(link, contactLink || null);
+    }
+   });
   });
+ }
+ // Add a site-wide favicon where a page has not declared one.
+ if (!$('link[rel="icon"]')) {
+  const icon = document.createElement("link");
+  icon.rel = "icon";
+  icon.type = "image/svg+xml";
+  icon.href = "/assets/favicon.svg";
+  document.head.appendChild(icon);
  }
 
  $$(".menu-btn").forEach(button => button.addEventListener("click", () => {
