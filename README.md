@@ -1,28 +1,39 @@
 # Parvathi LocalWeb Studio
 
-Responsive static website for a Bengaluru-focused local-business web design studio, with sample portfolio concepts.
+Responsive, mobile-first website for a Bengaluru-focused local-business web design studio.
 
-## Pages
-- Home, Services, Portfolio, About, Pricing, Contact and Privacy
-- Sample concepts: restaurant, salon, fitness, interiors
+## Main website pages
+- Home, Services, Portfolio, About, Pricing
+- How it works, FAQ, Contact and Privacy
+
+## Portfolio concepts
+- Restaurant, salon, fitness and interior design concepts
 - Multi-page Parvathi Painting Contractor demo
-- Local FAQ chatbot, with an optional AI proxy in `ai-server/`
 
-## Configure before launch
-Edit `js/config.js`:
-- Set `whatsappNumber` to the business WhatsApp number in international digits-only format, e.g. `919876543210`.
-- Replace `email` with the real business email.
-- Leave `aiEndpoint` empty to use the local FAQ chatbot only. Do not put a private API key in browser JavaScript.
+All portfolio concepts are clearly labelled as sample/demo work. Painting gallery images are illustrative stock photos and must be replaced with real, permission-cleared project photos before being presented as completed work.
 
-The `ai-server/.env.example` file is an example only. If enabling real AI, host the proxy separately, configure its environment variables securely, and set `aiEndpoint` to that server's public endpoint.
+## Business contact details
+- WhatsApp / Phone: +91 96863 21189
+- Email: 4999s21001@gmail.com
 
-## Deploy as a static site
-The repository root is the website root. Use a static hosting provider such as Cloudflare Pages with:
+The public contact details are centralized in `js/config.js`. Update that file if they ever change. The WhatsApp click-to-chat links and contact display use this shared configuration.
+
+## Chat assistant
+The built-in FAQ assistant works locally and does not require an API key. Optional AI replies need a separately hosted secure server proxy. Keep provider API keys in server-side environment variables; never place private keys in browser JavaScript.
+
+The `ai-server/.env.example` file is a template only. Configure and deploy the proxy separately before setting `aiEndpoint` in `js/config.js`.
+
+## Deployment
+This is a static HTML/CSS/JavaScript site. The repository root is the website root. Cloudflare Pages can deploy it with:
 - Framework preset: None
-- Build command: leave blank (or `exit 0` if required)
-- Build output directory: `/` or repository root, depending on provider UI
+- Build command: `exit 0` (or blank where accepted)
+- Build output directory: `.`
+- Production branch: `main`
 
-## Notes
-- Portfolio concepts are fictional demos, not completed client projects.
-- Painting gallery photos are illustrative stock imagery. Replace them with genuine project photos only with permission.
-- Review pricing, contact details and privacy wording before launch.
+Changes committed to the connected GitHub branch trigger a new Cloudflare Pages deployment.
+
+## Before promoting the site
+- Confirm the contact details and package prices are current.
+- Review the privacy notice against the real business practices.
+- Replace demo imagery with approved genuine project photos when available.
+- Confirm the domain, hosting and ongoing support scope with each customer.
