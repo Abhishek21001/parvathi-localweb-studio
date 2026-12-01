@@ -84,7 +84,7 @@
   const form=$("#lead-form");if(!lead)return;
   $("#lead-id").value=lead.id;
   ["name","phone","email","business","source","service","status","followUp","notes"].forEach(key=>{if(form.elements[key])form.elements[key].value=lead[key]||""});
-  form.elements.value.value=lead.value??"";
+  form.querySelector('[name="value"]').value=lead.value??"";
   $("#lead-form-title").textContent="Edit enquiry";
   switchTab("leads");$("#lead-editor").scrollIntoView({behavior:"smooth",block:"start"});
  }
@@ -187,10 +187,14 @@
   return ["Quotation from Parvathi LocalWeb Studio",num,"Prepared for: "+q.lead.name+(q.lead.business?" ("+q.lead.business+")":""),"Package: "+q.package,...q.items.map(i=>i.description+" × "+i.quantity+" — "+fmt(i.price*i.quantity)),"Subtotal: "+fmt(q.subtotal),"Discount: "+fmt(q.discount),"Tax: "+fmt(q.tax),"Total: "+fmt(q.total),"This is a quote summary. A PDF copy can be attached separately."].join("\n");
  }
  function openWhatsAppQuote(){
-  const text=quoteSummary();if(!text){toast("Select a customer and add a quote item first.");return}
-  const phone=String(CFG.whatsappNumber||"").replace(/\D/g,"");
-  const url=phone?"https://wa.me/"+phone+"?text="+encodeURIComponent("Hello "+($("#quote-lead").selectedOptions[0]?.textContent||"")+",\n\n"+text):"";
-  if(url)window.open(url,"_blank","noopener,noreferrer");else toast("Set the studio WhatsApp number in js/config.js first.");
+  const q=getQuoteDraft();
+  const text=quoteSummary();
+  if(!text||!q.lead){toast("Select a customer and add a quote item first.");return}
+  let customerPhone=String(q.lead.phone||"").replace(/\D/g,"");
+  if(customerPhone.length===10)customerPhone="91"+customerPhone;
+  if(customerPhone.length<11||customerPhone.length>15){toast("Add the customer's full phone number, including country code, to this enquiry first.");return}
+  const url="https://wa.me/"+customerPhone+"?text="+encodeURIComponent("Hello "+q.lead.name+",\n\n"+text);
+  window.open(url,"_blank","noopener,noreferrer");
  }
  function copyQuote(){
   const text=quoteSummary();if(!text){toast("Prepare a quote first.");return}
