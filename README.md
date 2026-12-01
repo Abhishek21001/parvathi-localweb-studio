@@ -50,3 +50,8 @@ The shared front-end script uses collection selectors for all list operations an
 
 ## Chat assistant conversion flow
 The on-page FAQ assistant provides English, Kannada and Hindi answers, typo-tolerant topic matching, quick-question shortcuts and clear links to packages, FAQs and the Start a Project page. If the configured WhatsApp number is present, it also offers a click-to-chat handoff with a draft enquiry. Known questions are answered locally; an optional server-side AI endpoint can handle unrecognized questions when configured. No private API key is stored in the static site.
+
+## Portfolio demo websites
+Five distinct business concepts are available under `projects/`: restaurant (Olive & Ember), salon (Studio Aura), fitness (Form Club), interiors (Casa Forma) and painting contractor (Parvathi Painting Contractor). The first four use a shared responsive design system in `css/demos.css`, with separate visual themes and enquiry sections. Demo forms prepare a website enquiry to the studio WhatsApp number; they do not book a real table, salon appointment, gym session or interior design consultation.
+
+All photos and sample menu/service information used in the concepts are illustrative. Replace them with client-approved assets and verified business information before delivering a site as a real client's website.
