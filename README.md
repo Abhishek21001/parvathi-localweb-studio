@@ -56,9 +56,15 @@ Five distinct business concepts are available under `projects/`: restaurant (Oli
 
 All photos and sample menu/service information used in the concepts are illustrative. Replace them with client-approved assets and verified business information before delivering a site as a real client's website.
 
-## Studio Desk (browser-only internal utility)
-Open `/studio-desk.html` to use the private-by-convention Studio Desk page. It includes local enquiry records, pipeline statuses, a quotation builder with print-to-PDF support, a project board, and JSON backup/restore. It is intentionally not linked in the public website navigation and includes `noindex,nofollow`.
+## Studio Desk cloud CRM
+Open `/studio-desk.html` for the private Studio Desk workspace. It includes owner login, cloud-synced enquiries, quotation history, a project board, print-to-PDF and JSON backup/restore.
 
-**Important limitations:** this is a static browser-only prototype. It has no login, authorization, cloud database, server-side storage or multi-device synchronization. Records live in the current browser profile's local storage. Anyone with access to that browser profile may be able to open the page and see its records. Do not treat the unlisted URL or `noindex` setting as security. Do not store passwords, payment data or highly sensitive customer information. Export backups and keep them securely. Before using this for a team or storing real customer records at scale, replace it with a secured backend, authenticated access and a proper database.
+The app uses Supabase Auth and Postgres. The schema is in `supabase/schema.sql`; the setup guide is `SUPABASE-SETUP.md`. The browser uses only the Supabase Project URL and publishable key from `js/config.js`. Database access is restricted by row-level security to the signed-in user's own rows. There is no public sign-up form; create the owner user through Supabase Authentication.
 
-Quote sharing opens WhatsApp addressed to the selected customer's phone number when a valid number is present. The quote PDF must be created with Print / Save PDF and attached separately by the user; the browser cannot attach it automatically to a WhatsApp draft.
+**Important:** never place a service-role key, secret key or database password in the public repository. The page is marked `noindex` and omitted from public navigation, but those settings are not security controls. Authentication and RLS are the controls.
+
+The previous browser-only data is not deleted. When the same browser is used after cloud sign-in, Studio Desk offers to import the old local records into the cloud while keeping the local copy as a backup. You can also export and import JSON backups.
+
+The current policy is owner-only. Additional staff accounts would have isolated records unless a deliberate team/organization permission model is built. Supabase Free projects may pause after inactivity and do not include automatic database backups, so export backups regularly. See the [setup guide](SUPABASE-SETUP.md) and [current Supabase pricing](https://supabase.com/pricing).
+
+Quote sharing opens WhatsApp addressed to the selected customer's phone number when valid. The quote PDF must be created with Print / Save PDF and attached separately by the user; WhatsApp does not automatically attach it.
