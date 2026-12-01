@@ -31,6 +31,46 @@
   "Includes: Interior and exterior service pages, sample gallery and site-visit form.":"ಒಳಗೊಂಡಿರುವುದು: ಒಳಾಂಗಣ ಮತ್ತು ಹೊರಾಂಗಣ ಸೇವಾ ಪುಟಗಳು, ಮಾದರಿ ಗ್ಯಾಲರಿ ಮತ್ತು ಸ್ಥಳ ಭೇಟಿ ಫಾರ್ಮ್.",
   "Customer action: Share project details and request a site visit.":"ಗ್ರಾಹಕರ ಕ್ರಮ: ಯೋಜನೆಯ ವಿವರ ಹಂಚಿಕೊಂಡು ಸ್ಥಳ ಭೇಟಿ ಕೇಳಿ."
  });
+ Object.assign(pageCopy.kn, {
+  "Home / Services":"ಮುಖಪುಟ / ಸೇವೆಗಳು","Home / Industries":"ಮುಖಪುಟ / ವ್ಯಾಪಾರ ಕ್ಷೇತ್ರಗಳು","Home / Portfolio":"ಮುಖಪುಟ / ಪೋರ್ಟ್‌ಫೋಲಿಯೊ","Home / About":"ಮುಖಪುಟ / ನಮ್ಮ ಬಗ್ಗೆ","Home / Pricing":"ಮುಖಪುಟ / ಬೆಲೆ","Home / Contact":"ಮುಖಪುಟ / ಸಂಪರ್ಕ","Home / FAQs":"ಮುಖಪುಟ / ಪ್ರಶ್ನೋತ್ತರ","Home / Privacy":"ಮುಖಪುಟ / ಗೌಪ್ಯತೆ","Home / How it works":"ಮುಖಪುಟ / ಕೆಲಸದ ವಿಧಾನ","Home / Start a project":"ಮುಖಪುಟ / ಯೋಜನೆ ಪ್ರಾರಂಭಿಸಿ",
+  "Help":"ಸಹಾಯ","FAQs":"ಪದೇಪದೇ ಕೇಳಲಾಗುವ ಪ್ರಶ್ನೆಗಳು","Services":"ಸೇವೆಗಳು","Pricing":"ಬೆಲೆ","starting at":"ಆರಂಭಿಕ ಬೆಲೆ",
+  "View restaurant demo →":"ರೆಸ್ಟೋರೆಂಟ್ ಡೆಮೊ ನೋಡಿ →","View salon demo →":"ಸಲೂನ್ ಡೆಮೊ ನೋಡಿ →","View contractor demo →":"ಗುತ್ತಿಗೆದಾರರ ಡೆಮೊ ನೋಡಿ →","View fitness demo →":"ಫಿಟ್‌ನೆಸ್ ಡೆಮೊ ನೋಡಿ →","View interiors demo →":"ಇಂಟೀರಿಯರ್ ಡೆಮೊ ನೋಡಿ →","Discuss a shop website →":"ಅಂಗಡಿ ವೆಬ್‌ಸೈಟ್ ಬಗ್ಗೆ ಚರ್ಚಿಸಿ →","Open demo ↗":"ಡೆಮೊ ತೆರೆಯಿರಿ ↗","Open full demo ↗":"ಪೂರ್ಣ ಡೆಮೊ ತೆರೆಯಿರಿ ↗","Explore four sample business website concepts. Each demo uses fictional branding and content.":"ಐದು ಮಾದರಿ ವ್ಯಾಪಾರ ವೆಬ್‌ಸೈಟ್ ಪರಿಕಲ್ಪನೆಗಳನ್ನು ನೋಡಿ. ಪ್ರತಿಯೊಂದು ಡೆಮೊದಲ್ಲೂ ಕಲ್ಪಿತ ಬ್ರ್ಯಾಂಡ್ ಮತ್ತು ವಿಷಯ ಬಳಸಲಾಗಿದೆ.",
+  "Help guests browse the menu, find the location and ask about a table.":"ಗ್ರಾಹಕರು ಮೆನು ನೋಡಲು, ಸ್ಥಳ ಕಂಡುಕೊಳ್ಳಲು ಮತ್ತು ಟೇಬಲ್ ಬಗ್ಗೆ ಕೇಳಲು ಸಹಾಯ ಮಾಡುವುದು.",
+  "Menu highlights, photo gallery and WhatsApp enquiry path.":"ಮೆನುವಿನ ಮುಖ್ಯಾಂಶಗಳು, ಫೋಟೋ ಗ್ಯಾಲರಿ ಮತ್ತು WhatsApp ವಿಚಾರಣೆ ಮಾರ್ಗ.",
+  "View the menu or start a table enquiry.":"ಮೆನು ನೋಡಿ ಅಥವಾ ಟೇಬಲ್ ವಿಚಾರಣೆ ಪ್ರಾರಂಭಿಸಿ.",
+  "Turn service discovery into appointment enquiries.":"ಸೇವೆಯನ್ನು ಕಂಡುಕೊಂಡವರನ್ನು ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ವಿಚಾರಣೆಗೆ ಕರೆದೊಯ್ಯುವುದು.",
+  "Service list, stylist profiles and booking contact.":"ಸೇವಾ ಪಟ್ಟಿ, ಸ್ಟೈಲಿಸ್ಟ್ ಪ್ರೊಫೈಲ್‌ಗಳು ಮತ್ತು ಬುಕಿಂಗ್ ಸಂಪರ್ಕ.",
+  "Review a service and ask for an appointment.":"ಸೇವೆಯನ್ನು ಪರಿಶೀಲಿಸಿ ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ಕೇಳಿ.",
+  "Explain membership choices and encourage trial-session enquiries.":"ಸದಸ್ಯತ್ವ ಆಯ್ಕೆಗಳನ್ನು ವಿವರಿಸಿ ಟ್ರಯಲ್ ಸೆಷನ್ ವಿಚಾರಣೆಗೆ ಪ್ರೋತ್ಸಾಹಿಸುವುದು.",
+  "Membership options, class information and trainer details.":"ಸದಸ್ಯತ್ವ ಆಯ್ಕೆಗಳು, ತರಗತಿ ಮಾಹಿತಿ ಮತ್ತು ತರಬೇತುದಾರರ ವಿವರಗಳು.",
+  "Ask about a membership or trial session.":"ಸದಸ್ಯತ್ವ ಅಥವಾ ಟ್ರಯಲ್ ಸೆಷನ್ ಬಗ್ಗೆ ಕೇಳಿ.",
+  "Showcase a design style and start consultation requests.":"ವಿನ್ಯಾಸ ಶೈಲಿಯನ್ನು ಪ್ರದರ್ಶಿಸಿ ಸಲಹೆ ವಿನಂತಿಗಳನ್ನು ಪ್ರಾರಂಭಿಸುವುದು.",
+  "Project highlights, portfolio and quote contact.":"ಯೋಜನೆಗಳ ಮುಖ್ಯಾಂಶಗಳು, ಪೋರ್ಟ್‌ಫೋಲಿಯೊ ಮತ್ತು ದರ ಸಂಪರ್ಕ.",
+  "Browse ideas and request a consultation.":"ಆಲೋಚನೆಗಳನ್ನು ನೋಡಿ ಸಲಹೆ ಕೇಳಿ.",
+  "Help property owners understand painting services and request an estimate.":"ಆಸ್ತಿ ಮಾಲೀಕರಿಗೆ ಪೇಂಟಿಂಗ್ ಸೇವೆಗಳನ್ನು ಅರ್ಥಮಾಡಿಸಿ ಅಂದಾಜು ಕೇಳಲು ಸಹಾಯ ಮಾಡುವುದು.",
+  "Interior and exterior service pages, sample gallery and site-visit form.":"ಒಳಾಂಗಣ ಮತ್ತು ಹೊರಾಂಗಣ ಸೇವಾ ಪುಟಗಳು, ಮಾದರಿ ಗ್ಯಾಲರಿ ಮತ್ತು ಸ್ಥಳ ಭೇಟಿ ಫಾರ್ಮ್.",
+  "Share project details and request a site visit.":"ಯೋಜನೆಯ ವಿವರ ಹಂಚಿಕೊಂಡು ಸ್ಥಳ ಭೇಟಿ ಕೇಳಿ."
+ });
+ Object.assign(pageCopy.hi, {
+  "Home / Services":"होम / सेवाएँ","Home / Industries":"होम / व्यवसाय","Home / Portfolio":"होम / पोर्टफोलियो","Home / About":"होम / परिचय","Home / Pricing":"होम / कीमत","Home / Contact":"होम / संपर्क","Home / FAQs":"होम / सामान्य प्रश्न","Home / Privacy":"होम / गोपनीयता","Home / How it works":"होम / काम करने का तरीका","Home / Start a project":"होम / प्रोजेक्ट शुरू करें",
+  "Help":"मदद","FAQs":"अक्सर पूछे जाने वाले सवाल","Services":"सेवाएँ","Pricing":"कीमत","starting at":"शुरुआती कीमत",
+  "View restaurant demo →":"रेस्तराँ डेमो देखें →","View salon demo →":"सैलून डेमो देखें →","View contractor demo →":"ठेकेदार डेमो देखें →","View fitness demo →":"फिटनेस डेमो देखें →","View interiors demo →":"इंटीरियर डेमो देखें →","Discuss a shop website →":"दुकान वेबसाइट पर बात करें →","Open demo ↗":"डेमो खोलें ↗","Open full demo ↗":"पूरा डेमो खोलें ↗","Explore four sample business website concepts. Each demo uses fictional branding and content.":"पाँच नमूना व्यवसाय वेबसाइट कॉन्सेप्ट देखें। हर डेमो में काल्पनिक ब्रांड और सामग्री है।",
+  "Help guests browse the menu, find the location and ask about a table.":"मेहमानों को मेन्यू देखने, स्थान खोजने और टेबल के बारे में पूछने में मदद करना।",
+  "Menu highlights, photo gallery and WhatsApp enquiry path.":"मेन्यू की खास बातें, फोटो गैलरी और WhatsApp पूछताछ।",
+  "View the menu or start a table enquiry.":"मेन्यू देखें या टेबल पूछताछ शुरू करें।",
+  "Turn service discovery into appointment enquiries.":"सेवाएँ देखने वालों को अपॉइंटमेंट पूछताछ तक लाना।",
+  "Service list, stylist profiles and booking contact.":"सेवा सूची, स्टाइलिस्ट प्रोफ़ाइल और बुकिंग संपर्क।",
+  "Review a service and ask for an appointment.":"सेवा देखें और अपॉइंटमेंट पूछें।",
+  "Explain membership choices and encourage trial-session enquiries.":"सदस्यता विकल्प समझाना और ट्रायल सेशन पूछताछ बढ़ाना।",
+  "Membership options, class information and trainer details.":"सदस्यता विकल्प, कक्षा जानकारी और प्रशिक्षक विवरण।",
+  "Ask about a membership or trial session.":"सदस्यता या ट्रायल सेशन के बारे में पूछें।",
+  "Showcase a design style and start consultation requests.":"डिज़ाइन शैली दिखाना और परामर्श अनुरोध शुरू करना।",
+  "Project highlights, portfolio and quote contact.":"प्रोजेक्ट की खास बातें, पोर्टफोलियो और कोटेशन संपर्क।",
+  "Browse ideas and request a consultation.":"विचार देखें और परामर्श माँगें।",
+  "Help property owners understand painting services and request an estimate.":"संपत्ति मालिकों को पेंटिंग सेवाएँ समझाना और अनुमान माँगने में मदद करना।",
+  "Interior and exterior service pages, sample gallery and site-visit form.":"इंटीरियर और एक्सटीरियर सेवा पेज, नमूना गैलरी और साइट-विज़िट फ़ॉर्म।",
+  "Share project details and request a site visit.":"प्रोजेक्ट विवरण साझा करें और साइट विज़िट माँगें।"
+ });
  Object.assign(pageCopy.hi, {
   "Industries":"व्यवसाय के प्रकार","How it works":"काम करने का तरीका","FAQ":"सामान्य प्रश्न","Portfolio":"पोर्टफोलियो",
   "Explore four sample business website concepts. Each demo uses fictional branding and content.":"पाँच नमूना व्यवसाय वेबसाइट कॉन्सेप्ट देखें। हर डेमो में काल्पनिक ब्रांड और सामग्री है।",
