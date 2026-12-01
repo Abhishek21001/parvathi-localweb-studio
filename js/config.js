@@ -8,5 +8,9 @@ window.PARVATHI_CONFIG = {
   currency: "INR",
   // Leave blank for the built-in FAQ assistant. Configure only after
   // deploying a secure server-side AI proxy.
-  aiEndpoint: ""
+  aiEndpoint: "",
+  // Studio Desk cloud connection. Add only your Supabase Project URL and publishable key.
+  // Never put a service-role or secret key in this public configuration file.
+  supabaseUrl: "",
+  supabasePublishableKey: ""
 };
