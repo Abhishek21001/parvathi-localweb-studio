@@ -79,10 +79,22 @@
   }
  });
  $$("[data-business-phone]").forEach(el => { el.textContent = formattedPhone(); });
- $$("[data-business-phone-link]").forEach(el => {
+ $("[data-business-phone-link]").forEach(el => {
   if (phoneDigits) { el.href = "tel:+" + phoneDigits; el.textContent = formattedPhone(); }
  });
- $$("[data-business-whatsapp-link]").forEach(el => {
+ // Add the configured phone to the Contact column on each primary-site footer.
+ $(".footer-grid").forEach(grid => {
+  const contactColumn = [...grid.children].find(column => $("h4", column)?.textContent.trim().toLowerCase() === "contact");
+  if (contactColumn && phoneDigits && !$("[data-business-phone-link]", contactColumn)) {
+   const phoneLink = document.createElement("a");
+   phoneLink.href = "tel:+" + phoneDigits;
+   phoneLink.dataset.businessPhoneLink = "";
+   phoneLink.textContent = formattedPhone();
+   const emailLink = $('a[href^="mailto:"]', contactColumn);
+   contactColumn.querySelector(".footer-links")?.insertBefore(phoneLink, emailLink || null);
+  }
+ });
+ $("[data-business-whatsapp-link]").forEach(el => {
   if (phoneDigits) {
    el.href = "https://wa.me/" + phoneDigits;
    el.target = "_blank";
