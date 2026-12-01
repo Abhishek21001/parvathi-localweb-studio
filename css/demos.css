@@ -1,0 +1,111 @@
+/* Portfolio demo websites — separate visual identities, shared responsive system */
+.demo-site{--demo-ink:#20251f;--demo-muted:#687068;--demo-paper:#f8f7f2;--demo-accent:#b16b3c;--demo-deep:#38281f;background:var(--demo-paper);color:var(--demo-ink);min-height:100vh;font-family:"DM Sans",sans-serif}
+.demo-site *{box-sizing:border-box}
+.demo-site a{text-decoration:none}
+.demo-site .demo-shell{width:min(1180px,calc(100% - 44px));margin:auto}
+.demo-site .demo-topline{padding:9px 0;background:#201f1b;color:#f2e8d8;font-size:.73rem;letter-spacing:.11em;text-transform:uppercase;text-align:center}
+.demo-site .demo-topline a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.demo-site .demo-header{position:sticky;top:0;z-index:30;background:rgba(248,247,242,.93);backdrop-filter:blur(15px);border-bottom:1px solid rgba(32,37,31,.1)}
+.demo-site .demo-header-inner{height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.demo-site .demo-brand{display:flex;align-items:center;gap:11px;font-family:Georgia,serif;font-size:1.35rem;letter-spacing:.02em;font-weight:700}
+.demo-site .demo-brand-mark{height:39px;width:39px;border-radius:50%;background:var(--demo-deep);color:#f5dfc6;display:grid;place-items:center;font-size:1.1rem}
+.demo-site .demo-brand small{display:block;font:600 .61rem "DM Sans",sans-serif;letter-spacing:.15em;color:var(--demo-muted);margin-top:-2px}
+.demo-site .demo-links{display:flex;align-items:center;gap:22px;font-size:.82rem;font-weight:700;color:var(--demo-muted)}
+.demo-site .demo-links a:hover{color:var(--demo-accent)}
+.demo-site .demo-menu{display:none;border:1px solid rgba(32,37,31,.18);background:transparent;border-radius:50%;width:42px;height:42px;font-size:1.25rem}
+.demo-site .demo-button{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 19px;border-radius:999px;background:var(--demo-accent);color:white;font-size:.85rem;font-weight:800;border:1px solid var(--demo-accent);transition:transform .2s,background .2s;cursor:pointer}
+.demo-site .demo-button:hover{transform:translateY(-2px);background:var(--demo-deep)}
+.demo-site .demo-button.ghost{background:transparent;border-color:rgba(255,255,255,.55);color:white}
+.demo-site .demo-button.light{background:#fff;border-color:#fff;color:var(--demo-deep)}
+.demo-site .demo-button.outline{background:transparent;color:var(--demo-deep);border-color:rgba(32,37,31,.25)}
+.demo-site .demo-hero{position:relative;isolation:isolate;min-height:590px;display:flex;align-items:center;overflow:hidden;background:var(--demo-deep);color:white}
+.demo-site .demo-hero:before{content:"";position:absolute;inset:0;z-index:-2;background-image:var(--demo-hero-image);background-size:cover;background-position:center}
+.demo-site .demo-hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(22,20,17,.88),rgba(22,20,17,.58) 52%,rgba(22,20,17,.14))}
+.demo-site .demo-hero-content{padding:82px 0;max-width:720px}
+.demo-site .demo-kicker{display:inline-flex;align-items:center;gap:10px;font-size:.72rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--demo-gold,#e5bd8a);margin-bottom:20px}
+.demo-site .demo-kicker:before{content:"";width:30px;height:1px;background:currentColor}
+.demo-site .demo-hero h1{font:500 clamp(3rem,6.3vw,5.7rem)/1.03 Georgia,serif;letter-spacing:-.045em;max-width:760px;margin:0 0 22px;color:white}
+.demo-site .demo-hero h1 em{color:var(--demo-gold,#e5bd8a);font-style:italic}
+.demo-site .demo-hero p{color:rgba(255,255,255,.83);font-size:1.04rem;line-height:1.8;max-width:560px}
+.demo-site .demo-hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.demo-site .demo-hero-foot{margin-top:34px;padding-top:17px;border-top:1px solid rgba(255,255,255,.25);display:flex;gap:23px;flex-wrap:wrap;font-size:.74rem;color:rgba(255,255,255,.78);letter-spacing:.07em;text-transform:uppercase}
+.demo-site .demo-section{padding:88px 0}
+.demo-site .demo-section.alt{background:#efeee7}
+.demo-site .demo-section.dark{background:var(--demo-deep);color:white}
+.demo-site .demo-section-head{max-width:700px;margin:0 auto 38px;text-align:center}
+.demo-site .demo-section-head .demo-kicker{justify-content:center}
+.demo-site .demo-section-head h2{font:500 clamp(2.2rem,4.4vw,3.7rem)/1.08 Georgia,serif;letter-spacing:-.035em;margin:0 0 14px}
+.demo-site .demo-section-head p{color:var(--demo-muted);line-height:1.8;margin:0}
+.demo-site .demo-section.dark .demo-section-head p{color:rgba(255,255,255,.68)}
+.demo-site .demo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.demo-site .demo-card{background:#fff;border:1px solid rgba(32,37,31,.1);border-radius:18px;overflow:hidden}
+.demo-site .demo-card-body{padding:22px}
+.demo-site .demo-card h3{font:600 1.45rem Georgia,serif;margin:0 0 9px}
+.demo-site .demo-card p{font-size:.9rem;color:var(--demo-muted);line-height:1.75;margin:0}
+.demo-site .demo-card-image{height:218px;width:100%;object-fit:cover;display:block}
+.demo-site .demo-card-tag{color:var(--demo-accent);font-size:.68rem;text-transform:uppercase;letter-spacing:.15em;font-weight:800;margin-bottom:10px}
+.demo-site .demo-link{display:inline-flex;margin-top:17px;font-size:.83rem;font-weight:800;color:var(--demo-accent)}
+.demo-site .demo-split{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center}
+.demo-site .demo-image-stack{position:relative;min-height:440px}
+.demo-site .demo-image-stack img{position:absolute;object-fit:cover;border-radius:18px;box-shadow:0 22px 55px rgba(0,0,0,.12)}
+.demo-site .demo-image-stack img:first-child{width:76%;height:370px;left:0;top:0}
+.demo-site .demo-image-stack img:last-child{width:53%;height:245px;right:0;bottom:0;border:8px solid var(--demo-paper)}
+.demo-site .demo-copy h2{font:500 clamp(2.15rem,4vw,3.5rem)/1.1 Georgia,serif;letter-spacing:-.035em;margin:12px 0 17px}
+.demo-site .demo-copy p{color:var(--demo-muted);line-height:1.85}
+.demo-site .demo-list{display:grid;gap:11px;list-style:none;padding:0;margin:22px 0}
+.demo-site .demo-list li{display:flex;align-items:flex-start;gap:11px;font-size:.9rem;color:var(--demo-muted)}
+.demo-site .demo-list li:before{content:"✦";color:var(--demo-accent);font-size:.8rem;margin-top:3px}
+.demo-site .demo-price{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-top:1px solid rgba(32,37,31,.12);padding-top:15px;margin-top:18px}
+.demo-site .demo-price strong{font:600 1.3rem Georgia,serif;color:var(--demo-deep)}
+.demo-site .demo-price span{font-size:.68rem;color:var(--demo-muted)}
+.demo-site .demo-note{padding:14px 17px;background:#fff9ec;border:1px solid #ecd9b7;border-radius:12px;color:#72532a;font-size:.8rem;line-height:1.6}
+.demo-site .demo-cta{padding:48px;border-radius:22px;background:var(--demo-deep);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.demo-site .demo-cta h2{font:500 clamp(2rem,3.5vw,3rem)/1.1 Georgia,serif;margin:0 0 9px}
+.demo-site .demo-cta p{color:rgba(255,255,255,.72);margin:0;line-height:1.7}
+.demo-site .demo-footer{padding:48px 0 22px;background:#1e211e;color:#fff}
+.demo-site .demo-footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:28px}
+.demo-site .demo-footer p,.demo-site .demo-footer a{color:rgba(255,255,255,.68);font-size:.84rem;line-height:1.8}
+.demo-site .demo-footer h4{font:600 1.1rem Georgia,serif;margin:0 0 12px}
+.demo-site .demo-footer-links{display:grid;gap:8px}
+.demo-site .demo-footer-bottom{border-top:1px solid rgba(255,255,255,.16);margin-top:30px;padding-top:16px;display:flex;justify-content:space-between;gap:15px;color:rgba(255,255,255,.48);font-size:.72rem}
+.demo-site .demo-form{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.demo-site .demo-form label{display:grid;gap:7px;font-size:.78rem;font-weight:800}
+.demo-site .demo-form input,.demo-site .demo-form select,.demo-site .demo-form textarea{width:100%;border:1px solid rgba(32,37,31,.18);border-radius:10px;padding:12px 13px;background:#fff;color:#20251f;font:inherit}
+.demo-site .demo-form textarea{min-height:105px;grid-column:1/-1}
+.demo-site .demo-form .wide{grid-column:1/-1}
+.demo-site .demo-gallery{display:grid;grid-template-columns:1.1fr .9fr .9fr;grid-template-rows:190px 190px;gap:12px}
+.demo-site .demo-gallery img{width:100%;height:100%;object-fit:cover;border-radius:14px}
+.demo-site .demo-gallery img:first-child{grid-row:span 2}
+.demo-site .demo-fineprint{font-size:.72rem;color:var(--demo-muted);line-height:1.6}
+.demo-site .demo-back{font-size:.78rem;color:var(--demo-muted)}
+.demo-site .demo-back:hover{color:var(--demo-accent)}
+.demo-site .demo-bottom-ribbon{background:#f0e4d5;color:#5a3e2a;padding:12px 0;font-size:.75rem;text-align:center;font-weight:700}
+.demo-site .demo-bottom-ribbon a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:940px){
+ .demo-site .demo-links{display:none;position:absolute;left:0;right:0;top:78px;padding:18px 22px;background:var(--demo-paper);border-bottom:1px solid rgba(32,37,31,.12);box-shadow:0 15px 30px rgba(0,0,0,.1);flex-direction:column;align-items:flex-start;gap:14px}
+ .demo-site .demo-links.show{display:flex}
+ .demo-site .demo-menu{display:inline-grid;place-items:center}
+ .demo-site .demo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:650px){
+ .demo-site .demo-shell{width:calc(100% - 30px)}
+ .demo-site .demo-header-inner{height:68px;gap:12px}
+ .demo-site .demo-links{top:68px}
+ .demo-site .demo-brand{font-size:1.15rem}
+ .demo-site .demo-hero{min-height:590px}
+ .demo-site .demo-hero-content{padding:70px 0}
+ .demo-site .demo-hero h1{font-size:clamp(2.9rem,12vw,4.2rem)}
+ .demo-site .demo-section{padding:65px 0}
+ .demo-site .demo-grid,.demo-site .demo-split,.demo-site .demo-footer-grid{grid-template-columns:1fr}
+ .demo-site .demo-image-stack{min-height:350px}
+ .demo-site .demo-image-stack img:first-child{height:300px}
+ .demo-site .demo-image-stack img:last-child{height:190px}
+ .demo-site .demo-cta{padding:28px;display:block}
+ .demo-site .demo-cta .demo-button{margin-top:18px}
+ .demo-site .demo-gallery{grid-template-columns:1fr 1fr;grid-template-rows:180px 150px}
+ .demo-site .demo-gallery img:first-child{grid-row:auto;grid-column:span 2}
+ .demo-site .demo-form{grid-template-columns:1fr}
+ .demo-site .demo-form textarea,.demo-site .demo-form .wide{grid-column:auto}
+ .demo-site .demo-footer-bottom{display:block}
+ .demo-site .demo-footer-bottom span{display:block;margin-top:7px}
+}
