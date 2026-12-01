@@ -168,6 +168,12 @@
   });
   form.parentElement.insertBefore(area,form);
  }
+ const languageSelect=document.querySelector("#language");
+ if (languageSelect) languageSelect.addEventListener("change",()=>{
+  const oldSuggestions=panel.querySelector(".chat-suggestions");
+  if (oldSuggestions) oldSuggestions.remove();
+  ensureSuggestions();
+ });
  function localFallback() {
   const replies={
    en:"I couldn't match that question yet. Try one of the quick topics below, or tell me whether you're asking about pricing, timing, services, contact or hosting. You can also reach us at " + (phoneText || "our Contact page") + ".",
@@ -181,6 +187,7 @@
   input.value="";
   setSuggestionsVisible(false);
   const endpoint=String(config.aiEndpoint||"").trim();
+  const localReply=findAnswer(question);
   if (endpoint) {
    try {
     const response=await fetch(endpoint,{
@@ -190,14 +197,18 @@
     });
     if (!response.ok) throw new Error("AI service unavailable");
     const data=await response.json();
-    addBubble(data.reply||findAnswer(question)||localFallback(),"bot");
+    const reply=data.reply||localReply||localFallback();
+    addBubble(reply,"bot");
+    if (!localReply) setSuggestionsVisible(true);
     return;
    } catch (_error) {
-    addBubble(findAnswer(question)||localFallback(),"bot");
+    addBubble(localReply||localFallback(),"bot");
+    if (!localReply) setSuggestionsVisible(true);
     return;
    }
   }
-  addBubble(findAnswer(question)||localFallback(),"bot");
+  addBubble(localReply||localFallback(),"bot");
+  if (!localReply) setSuggestionsVisible(true);
  }
  function setOpen(open) {
   panel.classList.toggle("open",open);
