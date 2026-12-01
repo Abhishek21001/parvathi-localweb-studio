@@ -155,8 +155,8 @@
    if (!key) continue;
    const translated = dict[key];
    if (translated) {
-    const leading = base.match(/^\\s*/)?.[0] || "";
-    const trailing = base.match(/\\s*$/)?.[0] || "";
+    const leading = base.match(/^\s*/)?.[0] || "";
+    const trailing = base.match(/\s*$/)?.[0] || "";
     node.nodeValue = leading + translated + trailing;
    } else {
     node.nodeValue = base;
