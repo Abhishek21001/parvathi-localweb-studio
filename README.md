@@ -6,6 +6,9 @@ Responsive, mobile-first website for a Bengaluru-focused local-business web desi
 - Home, Services, Portfolio, About, Pricing
 - How it works, FAQ, Contact and Privacy
 
+## Project enquiries
+The Start a Project page prepares a structured WhatsApp enquiry in the visitor's browser. The message is not sent until the visitor confirms it in WhatsApp.
+
 ## Portfolio concepts
 - Restaurant, salon, fitness and interior design concepts
 - Multi-page Parvathi Painting Contractor demo
