@@ -59,6 +59,8 @@ create index if not exists studio_quotes_owner_created_idx
 alter table public.studio_leads enable row level security;
 alter table public.studio_quotes enable row level security;
 
+grant usage on schema public to authenticated;
+
 revoke all on table public.studio_leads from public, anon;
 revoke all on table public.studio_quotes from public, anon;
 grant select, insert, update, delete on table public.studio_leads to authenticated;
