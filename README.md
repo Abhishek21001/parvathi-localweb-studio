@@ -84,3 +84,7 @@ After the latest Cloudflare Pages deployment succeeds:
 4. Use URL Inspection to request indexing for the homepage, services, industries, portfolio, pricing and contact pages.
 
 Search inclusion and ranking are not guaranteed. Keep the content accurate, add genuine project examples with permission, and maintain consistent contact information.
+
+
+## Online-only business presence
+Parvathi LocalWeb Studio currently operates remotely through phone, WhatsApp and online meetings, without in-person customer contact. It is therefore not eligible for a Google Business Profile under Google's current eligibility rules. The homepage uses `Organization` structured data rather than `ProfessionalService` / `LocalBusiness` markup. Bengaluru remains a target market in page content, not a claimed storefront or in-person service area.
